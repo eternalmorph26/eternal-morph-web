@@ -1,284 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="meta.projects.title">Projects &amp; R&amp;D Portfolio | Eternal-Morph</title>
-    <meta name="description" content="Eternal-Morph: Flagship projects Morphorobot and UR10 Bionic Robot Hand, Phase 1 simulation and digital twin R&D portfolio.">
-    <meta name="keywords" content="Eternal Morph projects, Morphorobot, UR10 Robot Hand, digital twin simulation, robotics R&D, Eternal-Morph portfolio">
-    <meta name="author" content="Eternal-Morph Engineering Team">
-    <meta name="robots" content="index, follow">
-
-    <!-- Canonical URL -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="meta.projects">Projects — Eternal-Morph</title>
+    <meta name="description" content="Morphorobot, a hybrid air–ground robot, and a five-finger bionic hand for the UR10 arm. Real CAD renders, specifications, simulation status and open-source files.">
+    <meta name="author" content="Eternal-Morph">
+    <meta name="keywords" content="Eternal-Morph, Eternal Morph, multidisciplinary engineering, robotics, digital twin, ROS 2, Gazebo, SolidWorks, STM32, Morphorobot, Turkey">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#142131">
     <link rel="canonical" href="https://eternalmorph.com.tr/projects/">
-
-    <!-- Favicon & Touch Icon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/assets/logo.png">
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://eternalmorph.com.tr/projects/">
-    <meta property="og:title" content="Projects &amp; R&amp;D Portfolio | Eternal-Morph">
-    <meta property="og:description" content="Eternal-Morph: Morphorobot and UR10 Robot Hand flagship projects and Phase 1 digital twin portfolio.">
-    <meta property="og:image" content="https://eternalmorph.com.tr/assets/morphorobot.jpg">
+    <meta property="og:title" content="Projects — Eternal-Morph">
+    <meta property="og:description" content="Morphorobot, a hybrid air–ground robot, and a five-finger bionic hand for the UR10 arm. Real CAD renders, specifications, simulation status and open-source files.">
+    <meta property="og:image" content="https://eternalmorph.com.tr/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Eternal-Morph">
-    <meta property="og:locale" content="en_US">
-
-    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://eternalmorph.com.tr/projects/">
-    <meta name="twitter:title" content="Projects &amp; R&amp;D Portfolio | Eternal-Morph">
-    <meta name="twitter:description" content="Morphorobot and UR10 Robot Hand flagship projects and simulation portfolio.">
-    <meta name="twitter:image" content="https://eternalmorph.com.tr/assets/morphorobot.jpg">
-
-    <!-- JSON-LD -->
+    <meta name="twitter:title" content="Projects — Eternal-Morph">
+    <meta name="twitter:description" content="Morphorobot, a hybrid air–ground robot, and a five-finger bionic hand for the UR10 arm. Real CAD renders, specifications, simulation status and open-source files.">
+    <meta name="twitter:image" content="https://eternalmorph.com.tr/assets/og-image.jpg">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Projects & R&D Portfolio",
-      "url": "https://eternalmorph.com.tr/projects/",
-      "description": "Eternal-Morph Morphorobot and UR10 Robot Hand flagship projects and simulation portfolio.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Eternal-Morph",
-        "logo": "https://eternalmorph.com.tr/assets/logo.png"
-      }
-    }
+    {"@context":"https://schema.org","@type":"Organization","name":"Eternal-Morph","alternateName":["Eternal Morph","EternalMorph"],"description":"Multidisciplinary Turkish engineering team (mechanical, electrical-electronics, software) building robotic systems validated as digital twins.","url":"https://eternalmorph.com.tr/","logo":"https://eternalmorph.com.tr/assets/logo.png","email":"eternalmorph26@gmail.com","areaServed":"TR","sameAs":["https://github.com/Eternal-Morph","https://www.instagram.com/emxrobotics/","https://www.linkedin.com/company/eternalmorph"]}
     </script>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../style.css">
+    <script>document.documentElement.classList.remove("no-js")</script>
+    <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
 
-    <div class="em-bg-glow"></div>
-    <div class="em-bg-grid"></div>
-
-    <!-- Header -->
-    <header class="em-header" id="header">
-        <div class="em-container em-header-container">
-            <a href="/" class="em-brand">
-                <img src="../assets/logo.png" alt="Eternal-Morph Logo" class="em-brand-logo">
-                <div class="em-brand-text">
-                    <span class="em-brand-main">ETERNAL-MORPH</span>
-                    <span class="em-brand-sub">ENGINEERING COLLECTIVE</span>
-                </div>
+    <header class="site-header" id="header">
+        <div class="wrap header-inner">
+            <a href="/" class="brand" aria-label="Eternal-Morph home">
+                <img src="/assets/mark-64.png" alt="" width="68" height="33">
+                <span class="brand-name">Eternal-Morph</span>
             </a>
-
-            <div class="em-status-badge">
-                <span class="em-pulse-dot"></span>
-                <span data-i18n="nav.status">PHASE 1: SIMULATION &amp; R&amp;D</span>
-            </div>
-
-            <nav class="em-nav" id="nav-menu">
-                <ul class="em-nav-list">
-                    <li><a href="/" class="em-nav-link" data-i18n-html="nav.home"><i class="fa-solid fa-house"></i> Home</a></li>
-                    <li><a href="/information/" class="em-nav-link" data-i18n-html="nav.info"><i class="fa-solid fa-circle-info"></i> Info &amp; Vision</a></li>
-                    <li><a href="/projects/" class="em-nav-link active" data-i18n-html="nav.projects"><i class="fa-solid fa-diagram-project"></i> Projects</a></li>
-                    <li><a href="/contact/" class="em-nav-link" data-i18n-html="nav.contact"><i class="fa-solid fa-paper-plane"></i> Contact / Join</a></li>
-                </ul>
+            <nav class="nav" id="nav" aria-label="Main">
+            <a href="/projects/" data-i18n="nav.projects" data-spy="projects" aria-current="page">Projects</a>
+            <a href="/information/" data-i18n="nav.approach" data-spy="about disciplines process">Approach</a>
+            <a href="/#open-source" data-i18n="nav.oss" data-spy="open-source">Open source</a>
+            <a href="/contact/" data-i18n="nav.join" data-spy="join">Join us</a>
             </nav>
-
-            <div class="em-header-actions">
-                <div class="em-lang-switch" role="group" aria-label="Language Switcher">
-                    <button type="button" class="em-lang-btn active" data-lang="en">EN</button>
-                    <button type="button" class="em-lang-btn" data-lang="tr">TR</button>
+            <div class="header-tools">
+                <div class="lang" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="tr" aria-pressed="false">TR</button>
                 </div>
-                <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-outline em-btn-sm" data-i18n-html="nav.github">
-                    <i class="fa-brands fa-github"></i> GitHub Repo
-                </a>
-                <button class="em-menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+                <a class="icon-btn" href="https://www.linkedin.com/company/eternalmorph" target="_blank" rel="noopener" aria-label="Eternal-Morph on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6S16.5 11.4 16.5 13v3"/></svg></a>
+                <a class="icon-btn" href="https://www.instagram.com/emxrobotics/" target="_blank" rel="noopener" aria-label="Eternal-Morph on Instagram (@emxrobotics)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+                <a class="gh-pill" href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" aria-label="Eternal-Morph on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+                <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
             </div>
         </div>
     </header>
 
-    <!-- Projects Hero -->
-    <section class="em-hero" style="padding-top:140px; padding-bottom:40px;">
-        <div class="em-container">
-            <div class="em-hero-tag">
-                <i class="fa-solid fa-layer-group"></i> ENGINEERING PORTFOLIO
-            </div>
-            <h1 class="em-hero-title" data-i18n-html="projPage.hero.title">
-                Projects &amp; <span class="em-gradient-text">R&amp;D Portfolio</span>
-            </h1>
-            <p class="em-hero-subtitle" data-i18n="projPage.hero.subtitle">
-                Our flagship robotics platforms completing Phase 1 mass, kinematic, and aerodynamic simulations in a Digital Twin environment.
-            </p>
+    <main id="main">
+    <section class="page-hero blueprint">
+        <div class="wrap">
+            <span class="kicker" data-i18n="proj.kicker">Projects</span>
+            <h1 data-i18n="projPage.title">Robots built by three disciplines at once</h1>
+            <p class="lead" data-i18n="projPage.lead">Three projects, from early simulation to a real robot cell. No concept art: renders come from our URDF models and the conveyor twin is a real Gazebo recording.</p>
         </div>
     </section>
 
-    <!-- Projects Grid Section -->
-    <section class="em-section">
-        <div class="em-container">
-            <div class="em-projects-grid">
-                
-                <!-- MORPHOROBOT -->
-                <div class="em-project-card" id="card-morphorobot">
-                    <div class="em-project-badge" data-i18n-html="proj.morpho.badge"><i class="fa-solid fa-car-side"></i> &bull; <i class="fa-solid fa-plane-up"></i> Multi-Modal Hybrid Platform</div>
-                    <div class="em-project-image-wrapper">
-                        <img src="../assets/morphorobot.jpg" alt="Morphorobot Render" class="em-project-img">
-                        <div class="em-project-overlay">
-                            <span class="em-status-tag" data-i18n-html="proj.morpho.overlay"><i class="fa-solid fa-cube"></i> Phase 1: Simulation Stage</span>
-                        </div>
-                    </div>
-                    
-                    <div class="em-project-body">
-                        <h3 class="em-project-title">MORPHOROBOT</h3>
-                        <p class="em-project-summary" data-i18n="proj.morpho.summary">
-                            Our hybrid robotic platform combining rotary-wing VTOL flight with high-torque 4-wheel terrain driving in a single chassis. Its SolidWorks CAD model is undergoing aerodynamic and ground traction tests in Gazebo.
-                        </p>
-
-                        <div class="em-mode-simulator">
-                            <div class="em-sim-header" data-i18n-html="proj.morpho.simHeader">
-                                <i class="fa-solid fa-sliders"></i> Digital Twin Dynamic Mode Switcher:
-                            </div>
-                            <div class="em-sim-controls">
-                                <button class="em-sim-btn active" data-mode="default_mode" data-i18n-html="proj.morpho.simDefault">
-                                    <i class="fa-solid fa-power-off"></i> Default / Park (Sim)
-                                </button>
-                                <button class="em-sim-btn" data-mode="ground_mode" data-i18n-html="proj.morpho.simGround">
-                                    <i class="fa-solid fa-car-side"></i> Ground Drive (Sim)
-                                </button>
-                                <button class="em-sim-btn" data-mode="air_mode" data-i18n-html="proj.morpho.simAir">
-                                    <i class="fa-solid fa-plane-up"></i> VTOL Flight (Sim)
-                                </button>
-                            </div>
-                            <div class="em-sim-display">
-                                <span class="em-mode-status-title" id="mode-title">DEFAULT / PARK MODE (SIM)</span>
-                                <span class="em-mode-status-desc" id="mode-desc">System in nominal standby state. All joint angles are locked at the 0.0 rad nominal reference position.</span>
-                            </div>
-                        </div>
-
-                        <div class="em-project-features">
-                            <div class="em-feature-item">
-                                <i class="fa-solid fa-cube"></i>
-                                <div>
-                                    <strong data-i18n="proj.morpho.f1Title">Parametric CAD &amp; URDF:</strong>
-                                    <span data-i18n="proj.morpho.f1Desc">SolidWorks / Fusion 360 mass and inertia matrices</span>
-                                </div>
-                            </div>
-                            <div class="em-feature-item">
-                                <i class="fa-solid fa-microchip"></i>
-                                <div>
-                                    <strong data-i18n="proj.morpho.f2Title">Embedded Hardware:</strong>
-                                    <span data-i18n="proj.morpho.f2Desc">STM32H7 microcontroller and CAN-Bus driver architecture</span>
-                                </div>
-                            </div>
-                            <div class="em-feature-item">
-                                <i class="fa-solid fa-code"></i>
-                                <div>
-                                    <strong data-i18n="proj.morpho.f3Title">Simulation &amp; Control:</strong>
-                                    <span data-i18n="proj.morpho.f3Desc">ROS 2 Humble nodes and VTOL mode-transition controllers</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="em-project-footer-btns">
-                            <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary em-btn-block" data-i18n-html="proj.morpho.btnGithub">
-                                <i class="fa-brands fa-github"></i> Go to Morphorobot GitHub Repo
-                            </a>
-                            <button class="em-btn em-btn-secondary em-btn-block" onclick="openProjectModal('morphorobot')" style="margin-top:8px;" data-i18n-html="proj.morpho.btnReport">
-                                <i class="fa-solid fa-circle-info"></i> View Simulation Report
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- UR10 ROBOT HAND -->
-                <div class="em-project-card" id="card-robot-hand">
-                    <div class="em-project-badge" data-i18n-html="proj.hand.badge"><i class="fa-solid fa-hand"></i> Bionic &amp; Mechatronic System</div>
-                    <div class="em-project-image-wrapper">
-                        <img src="../assets/robot_hand.jpg" alt="UR10 Robot Hand Render" class="em-project-img">
-                        <div class="em-project-overlay">
-                            <span class="em-status-tag" data-i18n-html="proj.hand.overlay"><i class="fa-solid fa-cube"></i> Phase 1: Kinematic Simulation</span>
-                        </div>
-                    </div>
-                    
-                    <div class="em-project-body">
-                        <h3 class="em-project-title" data-i18n="proj.hand.title">UR10 BIONIC ROBOT HAND</h3>
-                        <p class="em-project-summary" data-i18n="proj.hand.summary">
-                            Our 5-fingered bionic robotic hand faithful to human hand anatomy and fully compatible with the Universal Robots UR10 industrial arm. Parametric finger kinematics are validated in MoveIt 2 and ROS 2.
-                        </p>
-
-                        <div class="em-tech-chips">
-                            <span data-i18n-html="proj.hand.c1"><i class="fa-solid fa-check"></i> MoveIt 2 Trajectory Planning</span>
-                            <span data-i18n-html="proj.hand.c2"><i class="fa-solid fa-check"></i> 15 DoF Finger Kinematics</span>
-                            <span><i class="fa-solid fa-check"></i> SolidWorks / Fusion 360</span>
-                            <span data-i18n-html="proj.hand.c4"><i class="fa-solid fa-check"></i> STM32 Real-Time Control</span>
-                        </div>
-
-                        <div class="em-project-footer-btns">
-                            <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary em-btn-block" data-i18n-html="proj.hand.btnGithub">
-                                <i class="fa-brands fa-github"></i> Go to Robot Hand GitHub Repo
-                            </a>
-                            <button class="em-btn em-btn-secondary em-btn-block" onclick="openProjectModal('robothand')" style="margin-top:8px;" data-i18n-html="proj.hand.btnReport">
-                                <i class="fa-solid fa-circle-info"></i> View Kinematics Report
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
+    <section class="section" id="morphorobot">
+        <div class="wrap">
+            <div class="gallery reveal">
+                <figure><img src="/assets/render-park-sm.webp" alt="Morphorobot in park mode" data-i18n-alt="img.morphoPark" width="900" height="550" loading="lazy" decoding="async"><figcaption><b data-i18n="stage.park">Park</b><span data-i18n="gal.park">Legs folded, all joints at 0 rad</span></figcaption></figure>
+                <figure><img src="/assets/render-drive-sm.webp" alt="Morphorobot in drive mode" data-i18n-alt="img.morphoDrive" width="900" height="550" loading="lazy" decoding="async"><figcaption><b data-i18n="stage.drive">Drive</b><span data-i18n="gal.drive">Wheel legs at ±90°, four-wheel drive</span></figcaption></figure>
+                <figure><img src="/assets/render-fly-sm.webp" alt="Morphorobot in flight mode" data-i18n-alt="img.morphoFly" width="900" height="550" loading="lazy" decoding="async"><figcaption><b data-i18n="stage.fly">Fly</b><span data-i18n="gal.fly">Arms locked, four rotors for VTOL</span></figcaption></figure>
             </div>
-
-            <!-- Open-Source GitHub Banner -->
-            <div class="em-future-projects-box">
-                <div class="em-future-content">
-                    <div class="em-future-icon"><i class="fa-brands fa-github"></i></div>
-                    <div>
-                        <h3 data-i18n="home.githubBanner.title">Our Open-Source Engineering Ecosystem</h3>
-                        <p data-i18n="projPage.githubBanner.desc">All SolidWorks &amp; Fusion 360 CAD assemblies, ROS 2 packages, URDF models, and embedded firmware source code for Eternal-Morph projects are published open-source on our GitHub organization.</p>
+            <div class="detail-grid">
+                <div class="detail-intro reveal">
+                    <span class="kind-ink" data-i18n="morpho.kind">Hybrid air–ground robot</span>
+                    <h2>Morphorobot</h2>
+                    <p data-i18n="morpho.long">Morphorobot drives on four individually powered wheels. When it needs to fly, servo-driven joints swing its wheel legs out and lock its arms so the rotors can lift it vertically. One platform covers terrain that would otherwise need two vehicles.</p>
+                    <dl class="contrib on-light">
+                        <div><dt><i style="background:var(--mech)"></i><span data-i18n="disc.mech.short">Mechanical</span></dt><dd data-i18n="morpho.cMech">Transforming chassis, ±90° wheel-leg joints, rotor ducts</dd></div>
+                        <div><dt><i style="background:var(--elec)"></i><span data-i18n="disc.elec.short">Electronics</span></dt><dd data-i18n="morpho.cElec">STM32H7 flight and drive controller, CAN bus, servo and motor drivers</dd></div>
+                        <div><dt><i style="background:var(--soft)"></i><span data-i18n="disc.soft.short">Software</span></dt><dd data-i18n="morpho.cSoft">ROS 2 mode controller, cascaded PID, EKF, Gazebo world</dd></div>
+                    </dl>
+                    <div class="link-row">
+                        <a href="https://github.com/Eternal-Morph/morphobot-ros2" target="_blank" rel="noopener" class="btn btn-primary"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>morphobot-ros2</span></a>
+                        <a href="https://github.com/Eternal-Morph/morphorobot-firmware" target="_blank" rel="noopener" class="btn btn-ghost"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>morphorobot-firmware</span></a>
+                        <a href="/#model" class="text-link" data-i18n="proj.try3d">Try the 3D model</a>
                     </div>
                 </div>
-                <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary" data-i18n-html="projPage.githubBanner.btn">
-                    <i class="fa-brands fa-github"></i> Explore GitHub Repos
-                </a>
+                <div class="detail-body reveal">
+                    <table class="spec-table">
+                        <caption data-i18n="spec.caption">Specifications</caption>
+                        <tr><th data-i18n="spec.cad">CAD and modelling</th><td data-i18n="morpho.cad">SolidWorks, Fusion 360, parametric URDF</td></tr>
+                        <tr><th data-i18n="spec.sim">Simulation</th><td>ROS 2 Humble, Gazebo (ODE / Bullet)</td></tr>
+                        <tr><th data-i18n="spec.embedded">Embedded control</th><td>STM32H7 (Arm Cortex-M7), CAN bus</td></tr>
+                        <tr><th data-i18n="spec.stab">Stabilisation</th><td data-i18n="morpho.stab">Cascaded PID attitude and thrust control, 6-DoF EKF</td></tr>
+                        <tr><th data-i18n="spec.status">Status</th><td><span class="status" data-i18n="morpho.status">Phase 1: simulation in Gazebo</span></td></tr>
+                    </table>
+                    <h3 data-i18n="spec.validating">Being validated now</h3>
+                    <ul class="check-list">
+                        <li data-i18n="morpho.v1">Ground friction and slope-climbing stability in the Gazebo physics engine.</li>
+                        <li data-i18n="morpho.v2">Lift and drag coefficients taken from ANSYS CFD flow analysis.</li>
+                        <li data-i18n="morpho.v3">Arm locking with servo position feedback when switching between flight and ground modes.</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="em-footer">
-        <div class="em-container em-footer-content">
-            <div class="em-footer-top">
-                <div class="em-footer-brand">
-                    <img src="../assets/logo.png" alt="Eternal Morph Logo" class="em-footer-logo">
-                    <div>
-                        <h4>ETERNAL-MORPH</h4>
-                        <p data-i18n="footer.subtitle">Multidisciplinary Engineering &amp; Robotics Lab</p>
+
+    <section class="section white" id="conveyor-twin">
+        <div class="wrap">
+            <figure class="video-figure reveal">
+                <video controls muted loop playsinline preload="metadata" poster="/assets/matisse-poster.jpg" aria-label="Gazebo recording: UR10e picking parts from a moving conveyor with a vacuum gripper" data-i18n-aria="conv.videoAria">
+                    <source src="/assets/matisse-demo.mp4" type="video/mp4">
+                </video>
+                <figcaption data-i18n="conv.videoNote">Gazebo Sim recording, real speed</figcaption>
+            </figure>
+            <div class="detail-grid">
+                <div class="detail-intro reveal">
+                    <span class="flag-badge eu" data-i18n="conv.badge">EU MATISSE project</span>
+                    <span class="kind-ink" data-i18n="conv.kind">Industrial digital twin and HIL testbed</span>
+                    <h2 data-i18n="conv.name">Conveyor Tracking Digital Twin</h2>
+                    <p data-i18n="conv.long">A robot cell and its Gazebo twin, kept in sync. A UR10e on a seventh-axis linear rail follows parts on a moving conveyor, a photoelectric sensor starts the pick and a VGC10 vacuum gripper takes the part. Trajectories, sensors and suction commands switch between simulated and real hardware without changing the application code.</p>
+                    <p class="credit" data-i18n-html="conv.credit">Developed by <a href="https://github.com/emirArn" target="_blank" rel="noopener">@emirArn</a> at <b>ESOGU IFARLAB</b> within the EU-funded <a href="https://cordis.europa.eu/project/id/101140216" target="_blank" rel="noopener">MATISSE</a> project (Horizon Europe, KDT JU).</p>
+                    <div class="tech">
+                        <span class="tech-label" data-i18n="conv.tech">Technologies used</span>
+                        <ul class="tool-list"><li>ROS 2 Humble</li><li>MoveIt 2 / PyMoveIt2</li><li>Gazebo Sim</li><li>gz_ros2_control</li><li data-i18n="conv.tPlugin">C++ suction plugin</li><li>Python</li><li>UR10e</li><li data-i18n="conv.tGripper">VGC10 vacuum gripper</li><li data-i18n="conv.tSensor">Photoelectric sensors</li></ul>
+                    </div>
+                    <div class="link-row">
+                        <a href="https://github.com/emirArn/VGC10-Vacuum-Gripper" target="_blank" rel="noopener" class="btn btn-primary"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>VGC10-Vacuum-Gripper</span></a>
+                        <a href="https://cordis.europa.eu/project/id/101140216" target="_blank" rel="noopener" class="text-link" data-i18n="conv.cordis">MATISSE on CORDIS</a>
                     </div>
                 </div>
-                <div class="em-footer-links">
-                    <a href="/" data-i18n="footer.home">Home</a>
-                    <a href="/information/" data-i18n="footer.info">Info &amp; Vision</a>
-                    <a href="/projects/" data-i18n="footer.projects">Projects</a>
-                    <a href="/contact/" data-i18n="footer.contact">Contact</a>
+                <div class="detail-body reveal">
+                    <table class="spec-table">
+                        <caption data-i18n="spec.caption">Specifications</caption>
+                        <tr><th data-i18n="spec.robot">Robot</th><td data-i18n="conv.robots">UR10e on a seventh-axis linear rail</td></tr>
+                        <tr><th data-i18n="spec.effector">End effector</th><td data-i18n="conv.effector">VGC10 vacuum gripper</td></tr>
+                        <tr><th data-i18n="spec.sim">Simulation</th><td>ROS 2 Humble, Gazebo Sim, gz_ros2_control</td></tr>
+                        <tr><th data-i18n="spec.plan">Motion planning</th><td>MoveIt 2, PyMoveIt2</td></tr>
+                        <tr><th data-i18n="spec.sensing">Sensing</th><td data-i18n="conv.sensing">Photoelectric start sensor, end-of-line laser scan, contact sensor</td></tr>
+                        <tr><th data-i18n="spec.status">Status</th><td><span class="status" data-i18n="conv.status">Phase 2: Gazebo twin and real cell (HIL)</span></td></tr>
+                    </table>
+                    <h3 data-i18n="spec.validating">Being validated now</h3>
+                    <ul class="check-list">
+                        <li data-i18n="conv.v1">Conveyor tracking and interception of moving parts.</li>
+                        <li data-i18n="conv.v2">Sensor-triggered pick-and-place trajectories with suction feedback.</li>
+                        <li data-i18n="conv.v3">Switching the whole cell between simulated and real hardware with a single launch argument.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="bionic-hand">
+        <div class="wrap">
+            <div class="hand-figure reveal"><svg class="hand-svg" viewBox="0 0 960 560" role="img" aria-labelledby="hand-svg-title" xmlns="http://www.w3.org/2000/svg"><title id="hand-svg-title" data-i18n="hand.svgTitle">Kinematic diagram of the bionic hand: five fingers, three joints each, tendon routing to an actuator pack on an ISO 9409-1 flange</title><defs><pattern id="hgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e1e7ec" stroke-width="1"/></pattern></defs><rect width="960" height="560" fill="#f7f9fb"/><rect width="960" height="560" fill="url(#hgrid)" opacity=".7"/><rect x="378" y="420" width="144" height="58" rx="6" fill="#e9eef3" stroke="#9fb0c2" stroke-width="2"/><rect x="392" y="430" width="12" height="38" rx="2" fill="#cfd8e1"/><rect x="412" y="430" width="12" height="38" rx="2" fill="#cfd8e1"/><rect x="432" y="430" width="12" height="38" rx="2" fill="#cfd8e1"/><rect x="452" y="430" width="12" height="38" rx="2" fill="#cfd8e1"/><rect x="472" y="430" width="12" height="38" rx="2" fill="#cfd8e1"/><rect x="492" y="430" width="12" height="38" rx="2" fill="#cfd8e1"/><rect x="404" y="478" width="92" height="12" fill="#9fb0c2"/><ellipse cx="450" cy="508" rx="78" ry="16" fill="#e9eef3" stroke="#1688d4" stroke-width="2"/><circle cx="402" cy="508" r="4" fill="#f7f9fb" stroke="#142131" stroke-width="1.5"/><circle cx="434" cy="508" r="4" fill="#f7f9fb" stroke="#142131" stroke-width="1.5"/><circle cx="466" cy="508" r="4" fill="#f7f9fb" stroke="#142131" stroke-width="1.5"/><circle cx="498" cy="508" r="4" fill="#f7f9fb" stroke="#142131" stroke-width="1.5"/><path d="M336 262 Q360 238 414 236 Q480 236 548 262 L540 352 Q520 410 470 420 L430 420 Q372 412 336 370 Z" fill="#e9eef3" stroke="#9fb0c2" stroke-width="2.5"/><path d="M318.0 352.0 L265.4 319.1 L232.0 282.0 L214.4 246.0" fill="none" stroke="#9fb0c2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M318.0 352.0 L265.4 319.1 L232.0 282.0 L214.4 246.0" fill="none" stroke="#e9eef3" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M318.0 352.0 L265.4 319.1 L232.0 282.0 L214.4 246.0" fill="none" stroke="#b5c3d1" stroke-width="1" stroke-dasharray="2 5"/><path d="M352.0 258.0 L337.1 181.4 L329.9 129.9 L326.6 92.1" fill="none" stroke="#9fb0c2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M352.0 258.0 L337.1 181.4 L329.9 129.9 L326.6 92.1" fill="none" stroke="#e9eef3" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M352.0 258.0 L337.1 181.4 L329.9 129.9 L326.6 92.1" fill="none" stroke="#b5c3d1" stroke-width="1" stroke-dasharray="2 5"/><path d="M414.0 246.0 L411.0 160.1 L411.0 102.1 L412.4 62.1" fill="none" stroke="#9fb0c2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M414.0 246.0 L411.0 160.1 L411.0 102.1 L412.4 62.1" fill="none" stroke="#e9eef3" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M414.0 246.0 L411.0 160.1 L411.0 102.1 L412.4 62.1" fill="none" stroke="#b5c3d1" stroke-width="1" stroke-dasharray="2 5"/><path d="M476.0 250.0 L484.4 170.4 L490.9 116.8 L496.2 79.2" fill="none" stroke="#9fb0c2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M476.0 250.0 L484.4 170.4 L490.9 116.8 L496.2 79.2" fill="none" stroke="#e9eef3" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M476.0 250.0 L484.4 170.4 L490.9 116.8 L496.2 79.2" fill="none" stroke="#b5c3d1" stroke-width="1" stroke-dasharray="2 5"/><path d="M532.0 270.0 L548.6 208.2 L560.0 165.7 L568.2 134.8" fill="none" stroke="#9fb0c2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M532.0 270.0 L548.6 208.2 L560.0 165.7 L568.2 134.8" fill="none" stroke="#e9eef3" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M532.0 270.0 L548.6 208.2 L560.0 165.7 L568.2 134.8" fill="none" stroke="#b5c3d1" stroke-width="1" stroke-dasharray="2 5"/><path d="M207.4 246.0 L225.0 282.0 L258.4 319.1 L311.0 362.0 L392 424" fill="none" stroke="#d08a0c" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/><path d="M333.6 92.1 L336.9 129.9 L344.1 181.4 L359.0 268.0 L418 424" fill="none" stroke="#d08a0c" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/><path d="M419.4 62.1 L418.0 102.1 L418.0 160.1 L421.0 256.0 L444 424" fill="none" stroke="#d08a0c" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/><path d="M503.2 79.2 L497.9 116.8 L491.4 170.4 L483.0 260.0 L470 424" fill="none" stroke="#d08a0c" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/><path d="M575.2 134.8 L567.0 165.7 L555.6 208.2 L539.0 280.0 L496 424" fill="none" stroke="#d08a0c" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/><circle cx="318.0" cy="352.0" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="318.0" cy="352.0" r="2.5" fill="#1688d4"/><circle cx="265.4" cy="319.1" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="265.4" cy="319.1" r="2.5" fill="#1688d4"/><circle cx="232.0" cy="282.0" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="232.0" cy="282.0" r="2.5" fill="#1688d4"/><circle cx="214.4" cy="246.0" r="4" fill="#142131"/><circle cx="352.0" cy="258.0" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="352.0" cy="258.0" r="2.5" fill="#1688d4"/><circle cx="337.1" cy="181.4" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="337.1" cy="181.4" r="2.5" fill="#1688d4"/><circle cx="329.9" cy="129.9" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="329.9" cy="129.9" r="2.5" fill="#1688d4"/><circle cx="326.6" cy="92.1" r="4" fill="#142131"/><circle cx="414.0" cy="246.0" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="414.0" cy="246.0" r="2.5" fill="#1688d4"/><circle cx="411.0" cy="160.1" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="411.0" cy="160.1" r="2.5" fill="#1688d4"/><circle cx="411.0" cy="102.1" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="411.0" cy="102.1" r="2.5" fill="#1688d4"/><circle cx="412.4" cy="62.1" r="4" fill="#142131"/><circle cx="476.0" cy="250.0" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="476.0" cy="250.0" r="2.5" fill="#1688d4"/><circle cx="484.4" cy="170.4" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="484.4" cy="170.4" r="2.5" fill="#1688d4"/><circle cx="490.9" cy="116.8" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="490.9" cy="116.8" r="2.5" fill="#1688d4"/><circle cx="496.2" cy="79.2" r="4" fill="#142131"/><circle cx="532.0" cy="270.0" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="532.0" cy="270.0" r="2.5" fill="#1688d4"/><circle cx="548.6" cy="208.2" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="548.6" cy="208.2" r="2.5" fill="#1688d4"/><circle cx="560.0" cy="165.7" r="8.5" fill="#ffffff" stroke="#1688d4" stroke-width="2.5"/><circle cx="560.0" cy="165.7" r="2.5" fill="#1688d4"/><circle cx="568.2" cy="134.8" r="4" fill="#142131"/><path d="M560.0 165.7 L690 120" stroke="#7d8c9d" stroke-width="1"/><circle cx="560.0" cy="165.7" r="2.5" fill="#7d8c9d"/><text x="698" y="125" fill="#142131" font-size="16" font-weight="600" text-anchor="start" data-i18n="hand.svgDip">DIP joint</text><path d="M548.6 208.2 L690 178" stroke="#7d8c9d" stroke-width="1"/><circle cx="548.6" cy="208.2" r="2.5" fill="#7d8c9d"/><text x="698" y="183" fill="#142131" font-size="16" font-weight="600" text-anchor="start" data-i18n="hand.svgPip">PIP joint</text><path d="M532.0 270.0 L690 262" stroke="#7d8c9d" stroke-width="1"/><circle cx="532.0" cy="270.0" r="2.5" fill="#7d8c9d"/><text x="698" y="267" fill="#142131" font-size="16" font-weight="600" text-anchor="start" data-i18n="hand.svgMcp">MCP joint</text><path d="M262.4 327.1 L170 400" stroke="#7d8c9d" stroke-width="1"/><circle cx="262.4" cy="327.1" r="2.5" fill="#7d8c9d"/><text x="162" y="405" fill="#d08a0c" font-size="16" font-weight="600" text-anchor="end" data-i18n="hand.svgTendon">Tendon routing</text><path d="M522.0 440.0 L690 440" stroke="#7d8c9d" stroke-width="1"/><circle cx="522.0" cy="440.0" r="2.5" fill="#7d8c9d"/><text x="698" y="445" fill="#142131" font-size="16" font-weight="600" text-anchor="start" data-i18n="hand.svgPack">Actuator pack, STM32F4 driver</text><path d="M528.0 508.0 L690 508" stroke="#7d8c9d" stroke-width="1"/><circle cx="528.0" cy="508.0" r="2.5" fill="#7d8c9d"/><text x="698" y="513" fill="#142131" font-size="16" font-weight="600" text-anchor="start" data-i18n="hand.svgFlange">ISO 9409-1 flange to UR10</text><text x="40" y="58" fill="#142131" font-size="24" font-weight="650" data-i18n="hand.svgHead">15 degrees of freedom</text><text x="40" y="86" fill="#7d8c9d" font-size="16" data-i18n="hand.svgSub">5 fingers × 3 joints, tendon-driven</text></svg></div>
+            <div class="detail-grid">
+                <div class="detail-intro reveal">
+                    <span class="kind-ink" data-i18n="hand.kind">Bionic end effector</span>
+                    <h2 data-i18n="hand.name">UR10 Bionic Hand</h2>
+                    <p data-i18n="hand.long">A five-finger hand that follows human anatomy, built for precise object handling with tendon-driven joints. It mounts on Universal Robots UR10 and UR10e arms through a standard tool flange.</p>
+                    <dl class="contrib on-light">
+                        <div><dt><i style="background:var(--mech)"></i><span data-i18n="disc.mech.short">Mechanical</span></dt><dd data-i18n="hand.cMech">Anatomical finger links, tendon routing, ISO flange</dd></div>
+                        <div><dt><i style="background:var(--elec)"></i><span data-i18n="disc.elec.short">Electronics</span></dt><dd data-i18n="hand.cElec">STM32F4 motor driver with torque and current feedback</dd></div>
+                        <div><dt><i style="background:var(--soft)"></i><span data-i18n="disc.soft.short">Software</span></dt><dd data-i18n="hand.cSoft">MoveIt 2 grasp planning, URScript bridge</dd></div>
+                    </dl>
+                    <div class="link-row">
+                        <span class="kind-ink" data-i18n="hand.repoSoon">Repository coming soon</span>
+                    </div>
+                </div>
+                <div class="detail-body reveal">
+                    <table class="spec-table">
+                        <caption data-i18n="spec.caption">Specifications</caption>
+                        <tr><th data-i18n="spec.mount">Mounting</th><td data-i18n="hand.flange">ISO 9409-1-50-4-M6 tool flange</td></tr>
+                        <tr><th data-i18n="spec.ik">Inverse kinematics</th><td>ROS 2, MoveIt 2 (KDL / IKFast)</td></tr>
+                        <tr><th data-i18n="spec.actuation">Actuation</th><td data-i18n="hand.act">Tendon-driven joints, 15 degrees of freedom</td></tr>
+                        <tr><th data-i18n="spec.comms">Communication</th><td data-i18n="hand.comms">RS-485 / CAN bus, URScript integration</td></tr>
+                        <tr><th data-i18n="spec.status">Status</th><td><span class="status" data-i18n="hand.status">Phase 1: kinematic simulation</span></td></tr>
+                    </table>
+                    <h3 data-i18n="spec.validating">Being validated now</h3>
+                    <ul class="check-list">
+                        <li data-i18n="hand.v1">Collision checking and arm–hand coordination in MoveIt 2 and RViz.</li>
+                        <li data-i18n="hand.v2">Joint limits for precision pinch grasps and full power grasps.</li>
+                        <li data-i18n="hand.v3">Virtual load tests with torque and current feedback from the STM32 motor driver.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <h2 data-i18n="cmp.title">Side by side</h2>
+                <p data-i18n="cmp.desc">Shared tools where it makes sense, different hardware where the job demands it.</p>
+            </div>
+            <div class="compare-wrap reveal">
+                <table class="compare">
+                    <thead><tr><td></td><th>Morphorobot</th><th data-i18n="hand.name">UR10 Bionic Hand</th></tr></thead>
+                    <tbody>
+                        <tr><th data-i18n="spec.cad">CAD and modelling</th><td>SolidWorks, Fusion 360</td><td>SolidWorks, Fusion 360</td></tr>
+                        <tr><th data-i18n="spec.sim">Simulation</th><td>ROS 2 Humble, Gazebo</td><td>ROS 2, MoveIt 2</td></tr>
+                        <tr><th data-i18n="spec.comms">Communication</th><td data-i18n="cmp.mComms">CAN 2.0B, UART telemetry</td><td data-i18n="cmp.hComms">URScript, ISO 9409-1 flange</td></tr>
+                        <tr><th data-i18n="spec.processor">Processor</th><td data-i18n="cmp.mCpu">STM32H7, Arm Cortex-M7</td><td data-i18n="cmp.hCpu">STM32F4 real-time motor driver</td></tr>
+                        <tr><th data-i18n="spec.status">Status</th><td data-i18n="morpho.status">Phase 1: simulation in Gazebo</td><td data-i18n="hand.status">Phase 1: kinematic simulation</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="cta-band">
+                <h2 data-i18n="cta.title">Let's build the next robot together.</h2>
+                <div class="cta-side">
+                    <p data-i18n="cta.desc">Students and graduates from mechanical, electrical-electronics and software engineering are welcome. Tell us what you want to work on.</p>
+                    <div class="hero-actions">
+                        <a href="/contact/" class="btn btn-signal" data-i18n="cta.apply">Apply to join</a>
+                        <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="btn btn-ghost-dark"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="cta.gh">Follow on GitHub</span></a>
+                        <a href="https://www.instagram.com/emxrobotics/" target="_blank" rel="noopener" class="btn btn-ghost-dark" aria-label="Instagram @emxrobotics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@emxrobotics</span></a>
+                        <a href="https://www.linkedin.com/company/eternalmorph" target="_blank" rel="noopener" class="btn btn-ghost-dark" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6S16.5 11.4 16.5 13v3"/></svg><span>LinkedIn</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div>
+                    <a href="/" class="brand footer-brand" aria-label="Eternal-Morph home">
+                        <img src="/assets/mark-64.png" alt="" width="68" height="33">
+                        <span class="brand-name">Eternal-Morph</span>
+                    </a>
+                    <p data-i18n="footer.about">A multidisciplinary Turkish engineering team. Mechanical, electronics and software, engineered as one system and shared openly.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.explore">Explore</h4>
+                    <a href="/projects/" data-i18n="nav.projects">Projects</a>
+                    <a href="/information/" data-i18n="nav.approach">Approach</a>
+                    <a href="/#open-source" data-i18n="nav.oss">Open source</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.connect">Get involved</h4>
+                    <a href="/contact/" data-i18n="footer.apply">Apply to join</a>
                     <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/company/eternalmorph" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.instagram.com/emxrobotics/" target="_blank" rel="noopener">Instagram @emxrobotics</a>
+                    <a href="mailto:eternalmorph26@gmail.com">eternalmorph26@gmail.com</a>
                 </div>
             </div>
-            <div class="em-footer-copy">
-                <p data-i18n="footer.copy">&copy; 2026 Eternal-Morph Multidisciplinary Engineering Collective. All Rights Reserved.</p>
+            <span class="footer-mark" aria-hidden="true">Eternal-Morph</span>
+            <div class="footer-bottom">
+                <span data-i18n="footer.copy">© 2026 Eternal-Morph. Our code is open source on GitHub.</span>
+                <span data-i18n="footer.made">Made in Turkey by Turkish engineers.</span>
             </div>
         </div>
     </footer>
-
-    <!-- Project Detail Modal -->
-    <div class="em-modal-backdrop" id="project-modal">
-        <div class="em-modal-content">
-            <button class="em-modal-close" id="modal-close-btn">&times;</button>
-            <div id="modal-body"></div>
-        </div>
-    </div>
-
-    <script src="../script.js?v=i18n1"></script>
+    <script src="/script.js?v=8"></script>
 </body>
 </html>

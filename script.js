@@ -1,1513 +1,1134 @@
-/* ==========================================================================
-   ETERNAL-MORPH ADVANCED MULTIDISCIPLINARY ENGINEERING INTERACTIVE ENGINE
-   High-Performance & Buttery Smooth Version (60+ FPS Optimized)
-   ========================================================================== */
+/* Eternal-Morph — site script v3
+   1. Language (EN lives in the HTML, TR below)
+   2. Header, menu, section reveal
+   3. Morphorobot 3D stage (URDF + STL, three.js r128): auto demo, callouts, live joint telemetry
+   4. Development pipeline explorer
+   5. Project gallery thumbs
+   6. GitHub: live repositories from the public API
+   7. Contact form (FormSubmit) */
 
-const I18N_TR = {
-    "meta.home.title": "Eternal-Morph | Multidisipliner Mühendislik & Robotik Laboratuvarı",
-    "meta.info.title": "Ekip Hakkında & Mühendislik Vizyonu | Eternal-Morph",
-    "meta.projects.title": "Projelerimiz & Ar-Ge Portföyü | Eternal-Morph",
-    "meta.contact.title": "İletişim & Ekibe Katıl | Eternal-Morph",
-    "nav.status": "1. AŞAMA: SİMÜLASYON & AR-GE",
-    "nav.home": "<i class=\"fa-solid fa-house\"></i> Ana Sayfa",
-    "nav.info": "<i class=\"fa-solid fa-circle-info\"></i> Bilgi & Vizyon",
-    "nav.projects": "<i class=\"fa-solid fa-diagram-project\"></i> Projelerimiz",
-    "nav.contact": "<i class=\"fa-solid fa-paper-plane\"></i> İletişim / Katıl",
-    "nav.github": "<i class=\"fa-brands fa-github\"></i> GitHub Reposu",
-    "home.hero.tag": "<i class=\"fa-solid fa-cubes-stacked\"></i> MULTİDİSİPLİNER MÜHENDİSLİK AR-GE SİSTEMLERİ",
-    "home.hero.title": "Teoriden Gerçeğe <br><span class=\"em-gradient-text\">İleri Robotik ve Sanal İkiz</span>",
-    "home.hero.subtitle": "<strong>Eternal-Morph</strong>; Makine, Elektrik-Elektronik ve Yazılım Mühendisliği disiplinlerini tek bir çatı altında birleştiren bağımsız bir inovasyon ekibidir. Tasarımlarımızı <strong>SolidWorks ve Fusion 360</strong> ortamında modelleyip, <strong>Gazebo ve Isaac Sim</strong> üzerinde dijital ikiz simülasyonlarıyla kusursuz şekilde doğruluyoruz.",
-    "home.hero.btnGithub": "<i class=\"fa-brands fa-github\"></i> GitHub Organizasyonumuz",
-    "home.hero.btnMethod": "<i class=\"fa-solid fa-compass\"></i> Mühendislik Metodolojimiz",
-    "home.telem.hz": "ROS 2 FREKANS",
-    "home.telem.latency": "SIM STEP GECİKME",
-    "home.tech.title": "<i class=\"fa-solid fa-layer-group\"></i> TEKNOLOJİK ALTYAPI:",
-    "home.stats.phaseLabel": "Aktif Simülasyon & Doğrulama Evresi",
-    "home.stats.discLabel": "Makine, Donanım ve Yazılım Mühendisliği",
-    "home.stats.twinLabel": "Sanal İkiz (Digital Twin) Ön Doğrulama",
-    "home.stats.projLabel": "Açık Kaynak Geliştirilen Platform",
-    "home.video.sub": "<i class=\"fa-solid fa-film\"></i> KOLEKTİF TANITIM VİDEOSU",
-    "home.video.title": "Eternal-Morph Tanıtım Filmi",
-    "home.video.desc": "Multidisipliner mühendislik vizyonumuzu, Sanal İkiz iş akışımızı ve amiral gemisi robotik platformlarımızı yakından keşfedin.",
-    "home.video.tag": "<i class=\"fa-solid fa-play\"></i> Resmi Tanıtım Filmi",
-    "home.video.cardTitle": "ETERNAL-MORPH KOLEKTİF & ROBOTİK TANITIMI",
-    "home.video.footerLeft": "<i class=\"fa-solid fa-clapperboard\"></i> HD Tanıtım &bull; SolidWorks, Gazebo &amp; ROS 2 Süreci",
-    "home.video.footerRight": "<i class=\"fa-solid fa-bolt\"></i> 1. Aşama: Simülasyon &amp; Sanal İkiz",
-    "home.cad.sub": "<i class=\"fa-solid fa-cube\"></i> INTERACTIVE 3D CAD ENGINE",
-    "home.cad.title": "Canlı 3D Sanal İkiz CAD İnceleme",
-    "home.cad.desc": "Geliştirdiğimiz mekanik modelleri tarayıcınız üzerinden gerçek zamanlı 360° döndürebilir, tel kafes (wireframe) veya katı model olarak inceleyebilirsiniz.",
-    "home.cad.modelTitle": "MORPHOROBOT 3D PARAMETRİK CAD MODELİ",
-    "home.cad.modeDefault": "<i class=\"fa-solid fa-power-off\"></i> Default",
-    "home.cad.modeGround": "<i class=\"fa-solid fa-car-side\"></i> Kara Modu",
-    "home.cad.modeAir": "<i class=\"fa-solid fa-plane-up\"></i> VTOL Uçuş",
-    "home.cad.solid": "<i class=\"fa-solid fa-cube\"></i> Katı Model",
-    "home.cad.wireframe": "<i class=\"fa-solid fa-border-none\"></i> Tel Kafes",
-    "home.cad.rotate": "<i class=\"fa-solid fa-rotate\"></i> 360° Döndür",
-    "home.cad.footerControls": "<i class=\"fa-solid fa-hand-pointer\"></i> Sol tık: Döndür &bull; Sağ tık: Kaydır &bull; Tekerlek: Yakınlaştır",
-    "home.vision.sub": "<i class=\"fa-solid fa-microchip\"></i> MÜHENDİSLİK METODOLOJİSİ & ÇALIŞMA KÜLTÜRÜ",
-    "home.vision.title": "Uçtan Uca Entegre Mühendislik ve Sanal İkiz Yaklaşımı",
-    "home.vision.desc": "Mekanik, gömülü donanım ve otonom yazılım katmanlarını geleneksel izole silolardan çıkarıp; tam entegre bir Ar-Ge ve simülasyon döngüsünde birleştiriyoruz.",
-    "home.vision.c1Step": "01 / EŞZAMANLI DÖNGÜ",
-    "home.vision.c1Title": "Disiplinlerarası Entegre Tasarım",
-    "home.vision.c1Desc": "Mekanik CAD modelleme, gömülü PCB tasarımı ve ROS2 yazılım mimarisi birbirinden bağımsız aşamalar olarak değil; ilk günden itibaren ortak arayüz standartları (URDF, CAN-Bus, ISO flanşları) üzerinden eşzamanlı geliştirilir.",
-    "home.vision.c1P1": "<i class=\"fa-solid fa-check\"></i> Sıfır Entegrasyon Uyuşmazlığı",
-    "home.vision.c1P2": "<i class=\"fa-solid fa-check\"></i> Eşzamanlı CAD-PCB-Firmware Tasarımı",
-    "home.vision.c1P3": "<i class=\"fa-solid fa-check\"></i> Sistem Seviyesinde Ön Doğrulama",
-    "home.vision.c2Step": "02 / MODEL-BASED SIM",
-    "home.vision.c2Title": "Model Tabanlı Sanal İkiz Doğrulaması",
-    "home.vision.c2Desc": "Fiziksel üretim maliyet ve risklerini minimize etmek adına; kütle tensörleri, aerodinamik sürüklenme katsayıları ve eklem torkları Gazebo & Isaac Sim ortamlarında yüksek hassasiyetli matematiksel fizik motorlarıyla doğrulanır.",
-    "home.vision.c2P1": "<i class=\"fa-solid fa-check\"></i> Gazebo & Isaac Sim Dinamik Doğrulama",
-    "home.vision.c2P2": "<i class=\"fa-solid fa-check\"></i> ANSYS FEA/CFD Akış ve Gerilme Analizi",
-    "home.vision.c2P3": "<i class=\"fa-solid fa-check\"></i> Parametrik URDF & Xacro Ağacı",
-    "home.vision.c3Step": "03 / RAPID HARDWARE",
-    "home.vision.c3Title": "HIL Co-Simulation & Hızlı Prototipleme",
-    "home.vision.c3Desc": "Simülasyonda doğrulanan matematiksel modeller; STM32 gömülü kontrol kartları, CAN-Bus telemetri hatları ve CNC işlenmiş kompozit gövdelerle donanım-sanal ikiz döngüsünde (HIL) test edilerek sahaya hazırlanır.",
-    "home.vision.c3P1": "<i class=\"fa-solid fa-check\"></i> STM32 & CAN-Bus Gerçek Zamanlı Test",
-    "home.vision.c3P2": "<i class=\"fa-solid fa-check\"></i> HIL (Hardware-in-the-Loop) Döngüsü",
-    "home.vision.c3P3": "<i class=\"fa-solid fa-check\"></i> Açık Kaynak CAD & ROS2 Paketleri",
-    "home.arch.sub": "<i class=\"fa-solid fa-sitemap\"></i> DİSİPLİNLERARASI ENTEGRASYON",
-    "home.arch.title": "Proje Sistem Mimarimiz",
-    "home.arch.desc": "Makine, donanım ve yazılım katmanlarımızın bir projeyi adım adım nasıl hayata geçirdiğini inceleyin.",
-    "home.arch.tabMech": "<i class=\"fa-solid fa-compass-drafting\"></i> 1. Makine & CAD Katmanı",
-    "home.arch.tabElec": "<i class=\"fa-solid fa-microchip\"></i> 2. Donanım & Elektronik Katmanı",
-    "home.arch.tabSoft": "<i class=\"fa-solid fa-code\"></i> 3. Yazılım & Otonomi Katmanı",
-    "home.matrix.sub": "<i class=\"fa-solid fa-table-cells\"></i> TEKNİK SPESİFİKASYONLAR",
-    "home.matrix.title": "Platform Parametre Matrisi",
-    "home.matrix.desc": "Geliştirilen platformların 1. Aşama simülasyon nitelikleri ve donanım mimarisi.",
-    "home.matrix.colParam": "MÜHENDİSLİK PARAMETRESİ",
-    "home.matrix.colMorpho": "MORPHOROBOT HİBRİT DRONE",
-    "home.matrix.colHand": "UR10 ENTEGRE BİYONİK EL",
-    "home.matrix.r1Label": "<i class=\"fa-solid fa-cube t-cyan\"></i> CAD & Modelleme Altyapısı",
-    "home.matrix.r2Label": "<i class=\"fa-solid fa-sliders t-cyan\"></i> 1. Aşama Simülasyon Motoru",
-    "home.matrix.r3Label": "<i class=\"fa-solid fa-network-wired t-cyan\"></i> Haberleşme Protokolü",
-    "home.matrix.r3Morpho": "CAN-Bus 2.0B / UART Telemetri",
-    "home.matrix.r3Hand": "URScript / ISO 9409-1 Standart Flanş",
-    "home.matrix.r4Label": "<i class=\"fa-solid fa-microchip t-cyan\"></i> Gömülü İşlemci Mimarisi",
-    "home.matrix.r5Label": "<i class=\"fa-solid fa-shield-halved t-cyan\"></i> Geliştirme Durumu",
-    "home.matrix.r5Morpho": "1. Aşama Simülasyon (GitHub)",
-    "home.matrix.r5Hand": "1. Aşama Kinematik (GitHub)",
-    "home.proj.sub": "<i class=\"fa-solid fa-diagram-project\"></i> MÜHENDİSLİK PORTFÖYÜMÜZ",
-    "home.proj.title": "Amiral Gemisi Projelerimiz",
-    "home.proj.desc": "1. Aşama simülasyon ve sanal ikiz testleri yürütülen açık kaynak projelerimiz.",
-    "proj.morpho.badge": "<i class=\"fa-solid fa-car-side\"></i> &bull; <i class=\"fa-solid fa-plane-up\"></i> Çok Modlu Hibrit Platform",
-    "proj.morpho.overlay": "<i class=\"fa-solid fa-cube\"></i> 1. Aşama: Simülasyon Evresi",
-    "proj.morpho.summary": "Döner kanatlı VTOL uçuş ile 4 tekerlekli yüksek torklu arazi sürüşünü tek şaside birleştiren hibrit robot platformumuz. SolidWorks CAD modeli Gazebo ortamında aerodinamik ve zemin çekiş testlerinden geçmektedir.",
-    "proj.morpho.simHeader": "<i class=\"fa-solid fa-sliders\"></i> Digital Twin Dinamik Mod Değiştirici:",
-    "proj.morpho.simDefault": "<i class=\"fa-solid fa-power-off\"></i> Default / Park (Sim)",
-    "proj.morpho.simGround": "<i class=\"fa-solid fa-car-side\"></i> Kara Sürüşü (Sim)",
-    "proj.morpho.simAir": "<i class=\"fa-solid fa-plane-up\"></i> VTOL Uçuş (Sim)",
-    "proj.morpho.f1Title": "Parametrik CAD & URDF:",
-    "proj.morpho.f1Desc": "SolidWorks / Fusion 360 kütle ve eylemsizlik matrisleri",
-    "proj.morpho.f2Title": "Gömülü Donanım:",
-    "proj.morpho.f2Desc": "STM32H7 mikrodenetleyici ve CAN-Bus sürücü mimarisi",
-    "proj.morpho.f3Title": "Simülasyon & Kontrol:",
-    "proj.morpho.f3Desc": "ROS 2 Humble düğümleri ve VTOL mod geçiş kontrolcüleri",
-    "proj.morpho.btnGithub": "<i class=\"fa-brands fa-github\"></i> Morphorobot GitHub Reposuna Git",
-    "proj.morpho.btnReport": "<i class=\"fa-solid fa-circle-info\"></i> Simülasyon Raporunu İncele",
-    "proj.hand.badge": "<i class=\"fa-solid fa-hand\"></i> Biyonik & Mekatronik Sistem",
-    "proj.hand.overlay": "<i class=\"fa-solid fa-cube\"></i> 1. Aşama: Kinematik Simülasyon",
-    "proj.hand.title": "UR10 BİYONİK ROBOT EL",
-    "proj.hand.summary": "Universal Robots UR10 endüstriyel robot koluyla tam uyumlu, insan eli anatomisine sadık 5 parmaklı biyonik robotik el projemiz. Parametrik parmak kinematiği MoveIt 2 ve ROS 2 ortamında doğrulanmaktadır.",
-    "proj.hand.c1": "<i class=\"fa-solid fa-check\"></i> MoveIt 2 Yörünge Planlama",
-    "proj.hand.c2": "<i class=\"fa-solid fa-check\"></i> 15 DoF Parmak Kinematiği",
-    "proj.hand.c4": "<i class=\"fa-solid fa-check\"></i> STM32 Gerçek Zamanlı Kontrol",
-    "proj.hand.btnGithub": "<i class=\"fa-brands fa-github\"></i> Robot El GitHub Reposuna Git",
-    "proj.hand.btnReport": "<i class=\"fa-solid fa-circle-info\"></i> Kinematik Raporunu İncele",
-    "home.githubBanner.title": "Açık Kaynak Mühendislik Ekosistemimiz",
-    "home.githubBanner.desc": "Eternal-Morph projelerine ait tüm SolidWorks/Fusion 360 CAD dosyaları, ROS 2 paketleri ve URDF simülasyon modelleri GitHub organizasyonumuzda açık kaynak olarak yayınlanmaktadır.",
-    "home.githubBanner.btn": "<i class=\"fa-brands fa-github\"></i> GitHub'da Yıldızla",
-    "home.join.sub": "<i class=\"fa-solid fa-user-plus\"></i> EKİBİMİZE KATILIN",
-    "home.join.title": "Geleceğin İleri Mühendislik Sistemlerini Birlikte Üretelim",
-    "home.join.desc": "Makine, Elektrik-Elektronik veya Yazılım Mühendisliği alanında tutkuluysan; teorik bilgilerini <strong>SolidWorks / Fusion 360 CAD modelleri</strong>, <strong>Gazebo simülasyonları</strong> ve <strong>sanal ikiz mimarisi</strong> üzerinde geliştirmek istiyorsan ekibimize başvurabilirsin!",
-    "home.join.btnApply": "<i class=\"fa-solid fa-paper-plane\"></i> Ekibe Katıl / Başvur",
-    "home.join.btnRepos": "<i class=\"fa-brands fa-github\"></i> Repoları İncele",
-    "info.hero.title": "Ekip Hakkında & <span class=\"em-gradient-text\">Mühendislik Vizyonu</span>",
-    "info.hero.subtitle": "Eternal-Morph; Makine, Elektrik-Elektronik ve Yazılım Mühendisliği alanındaki yetenekleri birleştirerek sanal ikiz (Digital Twin) ve simülasyon tabanlı ileri Ar-Ge sistemleri geliştiren bağımsız bir inovasyon kolektifidir.",
-    "info.pipe.sub": "<i class=\"fa-solid fa-diagram-next\"></i> GELİŞTİRME PİPELİNE",
-    "info.pipe.title": "3 Aşamalı Prototipleme Süreci",
-    "info.pipe.desc": "Sanal ortamdan fiziksel üretime uzanan doğrulanabilir mühendislik yol haritamız.",
-    "info.pipe.s1Title": "Sanal İkiz & Simülasyon (Aktif)",
-    "info.pipe.s1Desc": "SolidWorks / Fusion 360 CAD modelleri URDF/Xacro formatına aktarılarak Gazebo veya Isaac Sim ortamında kütle, aerodinamik ve eklem fiziği detaylıca benzetimden geçirilir.",
-    "info.pipe.s1Tag": "Şu Anki Aktif Aşama",
-    "info.pipe.s2Title": "HIL Co-Simulation (Hedeflenen)",
-    "info.pipe.s2Desc": "Tasarladığımız STM32 kontrol kartları, CAN-Bus/UART veri hattı üzerinden simülasyon sunucusuna bağlanır. Gerçek zamanlı donanım ile sanal ikiz aynı anda haberleşir.",
-    "info.pipe.s2Tag": "Gelecek 2. Aşama",
-    "info.pipe.s3Title": "Fiziksel Prototipleme & Test",
-    "info.pipe.s3Desc": "Simülasyonda doğrulanan tasarımların CNC işleme, 3D baskı, Karbon Fiber serim ve özel PCB imalatı tamamlanarak sahada fiziksel testleri gerçekleştirilir.",
-    "info.pipe.s3Tag": "Nihai Saha Evresi",
-    "projPage.hero.title": "Projelerimiz & <span class=\"em-gradient-text\">Ar-Ge Portföyümüz</span>",
-    "projPage.hero.subtitle": "1. Aşama simülasyon ve sanal ikiz (Digital Twin) ortamında kütle, kinematik ve aerodinamik benzetimleri tamamlanan amiral gemisi robotik platformlarımız.",
-    "projPage.githubBanner.desc": "Eternal-Morph projelerine ait tüm SolidWorks & Fusion 360 CAD montajları, ROS 2 paketleri, URDF modelleri ve gömülü yazılım kaynak kodları GitHub organizasyonumuzda açık kaynak olarak yayınlanmaktadır.",
-    "projPage.githubBanner.btn": "<i class=\"fa-brands fa-github\"></i> GitHub Repolarını İncele",
-    "contact.hero.title": "İletişim & <span class=\"em-gradient-text\">Ekibe Katılım</span>",
-    "contact.hero.subtitle": "Projelerimize katılmak, yeni bir robotik fikir önermek veya iş birliği ve sponsorluk talebinde bulunmak için doğrudan bize ulaşın.",
-    "contact.info.sub": "<i class=\"fa-solid fa-id-card\"></i> İLETİŞİM KANALLARI",
-    "contact.info.title": "Bizimle İletişime Geçin",
-    "contact.info.desc": "Eternal-Morph ekibi bağımsız bir mühendislik kolektifidir. Üniversite öğrencileri, araştırmacılar ve sanayi ortaklarıyla iş birliğine açığız.",
-    "contact.info.emailLabel": "DOĞRUDAN E-POSTA",
-    "contact.info.githubLabel": "GITHUB ORGANİZASYONU",
-    "contact.info.locLabel": "KONUM",
-    "contact.info.locVal": "Türkiye (Uzaktan / Hibrit Ar-Ge)",
-    "contact.form.sub": "<i class=\"fa-solid fa-paper-plane\"></i> MESAJ GÖNDERİN",
-    "contact.form.title": "Başvuru & İletişim Formu",
-    "contact.form.nameLabel": "Adınız Soyadınız / Kurum",
-    "contact.form.namePh": "Örn: Ahmet Yılmaz",
-    "contact.form.deptLabel": "Bölümünüz / Uzmanlık Alanınız",
-    "contact.form.deptPh": "Örn: Makine Mühendisliği (3. Sınıf)",
-    "contact.form.emailLabel": "E-posta Adresiniz",
-    "contact.form.emailPh": "ahmet@ornek.com",
-    "contact.form.subjectLabel": "Konu",
-    "contact.form.subjectVal": "Eternal-Morph Ekip Başvurusu / İletişim",
-    "contact.form.msgLabel": "Mesajınız / Başvuru Detayınız",
-    "contact.form.msgPh": "Kendinizden, ilgi duyduğunuz disiplinden ve tecrübelerinizden bahsedin...",
-    "contact.form.submit": "<i class=\"fa-solid fa-paper-plane\"></i> Mesajı Gönder (eternalmorph26@gmail.com)",
-    "footer.subtitle": "Multidisipliner Mühendislik & Robotik Laboratuvarı",
-    "footer.home": "Ana Sayfa",
-    "footer.info": "Bilgi & Vizyon",
-    "footer.projects": "Projelerimiz",
-    "footer.contact": "İletişim",
-    "footer.copy": "© 2026 Eternal-Morph Multidisipliner Mühendislik Proje Ekibi. Tüm Hakları Saklıdır."
+const EMAIL = "eternalmorph26@gmail.com";
+const GH_ORG = "Eternal-Morph";
+const EXTRA_REPOS = ["emirArn/VGC10-Vacuum-Gripper"];
+
+const TR = {
+    "meta.home": "Eternal-Morph — Multidisipliner mühendislik ve robotik",
+    "meta.projects": "Projeler — Eternal-Morph",
+    "meta.approach": "Nasıl çalışıyoruz — Eternal-Morph",
+    "meta.contact": "Bize katıl — Eternal-Morph",
+
+    "nav.skip": "İçeriğe geç",
+    "nav.projects": "Projeler",
+    "nav.approach": "Yaklaşım",
+    "nav.oss": "Açık kaynak",
+    "nav.join": "Bize katıl",
+
+    "footer.about": "Multidisipliner bir Türk mühendislik ekibi. Makine, elektronik ve yazılım tek sistem olarak tasarlanır ve herkesle paylaşılır.",
+    "footer.explore": "Keşfet",
+    "footer.connect": "Dahil ol",
+    "footer.apply": "Ekibe başvur",
+    "footer.copy": "© 2026 Eternal-Morph. Kodumuz GitHub'da açık kaynak.",
+    "footer.made": "Türk mühendisler tarafından, Türkiye'de geliştirildi.",
+
+    "home.status": "1. aşama sürüyor: simülasyon ve sanal ikiz",
+    "home.h1a": "Makine.",
+    "home.h1b": "Elektronik.",
+    "home.h1c": "Yazılım.",
+    "home.h1d": "Tek bir sistem.",
+    "home.h1sr": "Makine, elektronik ve yazılım; tek bir sistem.",
+    "home.lead": "<strong>Eternal-Morph</strong>, multidisipliner bir Türk mühendislik ekibi. Robotik sistemleri uçtan uca tasarlıyoruz: CAD'den devre kartlarına, ROS 2 yazılımına kadar. Her tasarımı üretmeden önce sanal ikiz olarak doğruluyoruz.",
+    "home.ctaProjects": "Projeleri keşfet",
+    "home.ctaGh": "GitHub'da incele",
+    "home.ctaJoin": "Ekibe katıl",
+
+    "disc.mech.short": "Makine",
+    "disc.elec.short": "Elektronik",
+    "disc.soft.short": "Yazılım",
+
+    "stage.flagship": "Amiral proje: <strong>Morphorobot</strong>",
+    "stage.live": "Canlı URDF modeli",
+    "stage.aria": "Morphorobot'un etkileşimli 3B modeli",
+    "stage.loading": "3B model yükleniyor",
+    "stage.drag": "Robotu döndürmek için sürükle",
+    "stage.transform": "Robotu dönüştür",
+    "stage.wire": "Tel kafes görünüm",
+    "stage.modeGroup": "Robot modu",
+    "stage.park": "Park",
+    "stage.parkSub": "Katlanmış",
+    "stage.drive": "Sürüş",
+    "stage.driveSub": "4 tekerlek",
+    "stage.fly": "Uçuş",
+    "stage.flySub": "VTOL",
+    "co.rotor": "Rotor ×4, VTOL itkisi",
+    "co.wheel": "Tekerlek bacağı, ±90° servo eklem",
+    "co.cam": "Kamera ve IMU, ROS 2'ye",
+    "tel.leg": "Tekerlek bacağı",
+    "tel.arm": "Rotor kolu",
+    "tel.rotor": "Rotorlar",
+
+    "marquee.label": "Kullandığımız araçlar",
+
+    "about.kicker": "Biz kimiz",
+    "about.title": "Disiplinler arasındaki duvarları kaldıran bir mühendislik kolektifi.",
+    "about.p1": "Robotların çoğu disiplinlerin buluştuğu yerde başarısız olur: karta uymayan braket, modelle eşleşmeyen gömülü yazılım. Biz tersinden başlıyoruz.",
+    "about.p2": "Eternal-Morph; makine, elektrik-elektronik ve yazılım mühendislerini tek bir ekipte buluşturur. Her robot ortak arayüzler üzerinden eş zamanlı tasarlanır, Gazebo ve Isaac Sim'de sanal ikiz olarak simüle edilir ve ancak ondan sonra üretilir.",
+    "about.p3": "Türk mühendislerden oluşan bir ekibiz; Türkiye'nin dört bir yanından uzaktan ve yüz yüze çalışıyoruz. ROS 2 çalışma alanımızı, simülasyonlarımızı ve gömülü yazılımımızı herkes öğrenip üzerine inşa edebilsin diye açık olarak yayımlıyoruz.",
+    "facts.disc": "mühendislik disiplini tek ekipte",
+    "facts.proj": "proje; biri gerçek robot hücresinde çalışıyor",
+    "facts.oss": "GitHub'da açık kaynak repo",
+    "facts.phaseNum": "1. Aşama",
+    "facts.phase": "sanal ikiz doğrulaması sürüyor",
+
+    "disc.title": "Üç disiplin, tek sistem",
+    "disc.desc": "Her proje ilk günden üçüne de ihtiyaç duyar. Her ekip kendi katmanının sahibidir ve diğerleriyle aynı arayüzlere göre geliştirir.",
+    "disc.mech.tag": "Makine mühendisliği",
+    "disc.mech.title": "Biçim, kütle ve hareket",
+    "disc.mech.desc": "Gerçek kütle ve atalet verisiyle parametrik CAD; simülasyona aktarılmadan önce yapısal ve akış analizleriyle kontrol edilir.",
+    "disc.mech.l1": "Dönüşen mekanizmalar ve eklemler",
+    "disc.mech.l2": "FEA gerilme, CFD kaldırma ve sürüklenme",
+    "disc.mech.l3": "URDF kütle ve atalet matrisleri",
+    "disc.elec.tag": "Elektrik-elektronik mühendisliği",
+    "disc.elec.title": "Güç, sinyal ve kontrol",
+    "disc.elec.desc": "Özel STM32 kontrol kartları ve her motoru, servoyu ve sensörü gerçek zamanlı bağlayan bir CAN hattı.",
+    "disc.elec.l1": "Kontrol kartı ve PCB tasarımı",
+    "disc.elec.l2": "FreeRTOS üzerinde gerçek zamanlı gömülü yazılım",
+    "disc.elec.l3": "Motor, servo ve sensör ağları",
+    "disc.soft.tag": "Yazılım mühendisliği",
+    "disc.soft.title": "Davranış ve otonomi",
+    "disc.soft.desc": "Kontrol, durum kestirimi ve planlama için ROS 2 düğümleri; simülatöre karşı geliştirilir, donanımda değişmeden çalışır.",
+    "disc.soft.l1": "Mod kontrolcüleri ve PID ayarı",
+    "disc.soft.l2": "EKF ile sensör füzyonu",
+    "disc.soft.l3": "Simülasyon dünyaları ve test otomasyonu",
+    "iface.title": "Buluştuğumuz yer",
+    "iface.urdf": "<b>URDF</b> geometri, kütle ve eklemler",
+    "iface.can": "<b>CAN hattı</b> komut ve telemetri",
+    "iface.iso": "<b>ISO flanşlar</b> ve bağlantı standartları",
+
+    "pipe.kicker": "Nasıl çalışıyoruz",
+    "pipe.title": "Fikirden robota yedi adım",
+    "pipe.desc": "Simülasyonda çalışmayan hiçbir şey üretime girmez. Bir adıma tıklayarak orada ne olduğunu ve kimin yaptığını gör.",
+    "pipe.p1": "1. aşama: sanal ikiz (sürüyor)",
+    "pipe.p2": "2. aşama: HIL",
+    "pipe.p3": "3. aşama: saha",
+    "pipe.now": "Şu an",
+    "pipe.lblTools": "Araçlar",
+    "pipe.lblOut": "Çıktı",
+    "pipe.lblWho": "Disiplinler",
+    "pipe.s1.t": "Konsept ve gereksinimler",
+    "pipe.s2.t": "CAD tasarımı",
+    "pipe.s3.t": "Yapısal ve akış analizi",
+    "pipe.s4.t": "Robot tanımı (URDF)",
+    "pipe.s5.t": "Simülasyon ve kontrol",
+    "pipe.s6.t": "Döngüde gömülü donanım",
+    "pipe.s7.t": "Prototip ve saha testleri",
+
+    "proj.kicker": "Projeler",
+    "proj.title": "Neler geliştiriyoruz",
+    "proj.desc": "Konsept çizim yok: Morphorobot URDF modelimizden render edildi, el kinematik şemasıyla gösteriliyor, konveyör ikizi ise gerçek bir Gazebo kaydı.",
+    "proj.flagship": "Amiral proje",
+    "proj.details": "Proje ayrıntıları",
+    "proj.github": "GitHub'da incele",
+    "proj.try3d": "3B modeli dene",
+
+    "img.morphoFly": "Uçuş modundaki Morphorobot, URDF modelinden render",
+    "img.morphoPark": "Park modundaki Morphorobot",
+    "img.morphoDrive": "Sürüş modundaki Morphorobot",
+    "img.empty": "",
+
+    "morpho.kind": "Hibrit hava–kara robotu",
+    "morpho.short": "Dört tekerlekle sürülen ve tekerlek bacaklarını ve kollarını döndürerek dört rotorlu bir hava aracı gibi kalkış yapan tek gövde. Normalde iki araç gerektiren arazileri tek başına karşılar.",
+    "morpho.cMech": "Dönüşen şasi, ±90° tekerlek bacağı eklemleri, rotor kanalları",
+    "morpho.cElec": "STM32H7 uçuş ve sürüş kontrolcüsü, CAN hattı, servo ve motor sürücüleri",
+    "morpho.cSoft": "ROS 2 mod kontrolcüsü, kaskad PID, EKF, Gazebo dünyası",
+    "morpho.status": "1. aşama: Gazebo'da simülasyon",
+    "morpho.long": "Morphorobot, her biri ayrı motorla sürülen dört tekerleğiyle zeminde ilerler. Uçması gerektiğinde servo kontrollü eklemler tekerlek bacaklarını açar ve kolları kilitler; rotorlar robotu dikey olarak kaldırır. Normalde iki ayrı araç gerektiren arazileri tek platform karşılar.",
+    "morpho.cad": "SolidWorks, Fusion 360, parametrik URDF",
+    "morpho.stab": "Kaskad PID duruş ve itki kontrolü, 6 serbestlik dereceli EKF",
+    "morpho.v1": "Gazebo fizik motorunda zemin sürtünmesi ve eğim tırmanma kararlılığı.",
+    "morpho.v2": "ANSYS CFD akış analizinden alınan kaldırma ve sürüklenme katsayıları.",
+    "morpho.v3": "Uçuş ve kara modları arasında geçerken servo konum geri beslemeli kol kilitleme.",
+
+    "hand.kind": "Biyonik uç işlevci",
+    "hand.repoSoon": "Repo yakında",
+    "hand.name": "UR10 Biyonik El",
+    "hand.short": "İnsan eli anatomisini örnek alan, tendonla tahrik edilen beş parmaklı el; Universal Robots UR10 koluna takılmak üzere tasarlandı.",
+    "hand.cMech": "Anatomik parmak uzuvları, tendon güzergâhı, ISO flanş",
+    "hand.cElec": "Tork ve akım geri beslemeli STM32F4 motor sürücüsü",
+    "hand.cSoft": "MoveIt 2 kavrama planlama, URScript köprüsü",
+    "hand.status": "1. aşama: kinematik simülasyon",
+    "hand.long": "İnsan eli anatomisini izleyen, tendon tahrikli eklemleriyle hassas nesne kavrama için tasarlanmış beş parmaklı bir el. Standart takım flanşı ile Universal Robots UR10 ve UR10e kollarına takılır.",
+    "hand.flange": "ISO 9409-1-50-4-M6 takım flanşı",
+    "hand.act": "Tendon tahrikli eklemler, 15 serbestlik derecesi",
+    "hand.comms": "RS-485 / CAN hattı, URScript entegrasyonu",
+    "hand.v1": "MoveIt 2 ve RViz'de çarpışma kontrolü ve kol–el koordinasyonu.",
+    "hand.v2": "Hassas çimdik kavrama ve tam güç kavrama için eklem limitleri.",
+    "hand.v3": "STM32 motor sürücüsünden tork ve akım geri beslemesiyle sanal yük testleri.",
+    "hand.svgTitle": "Biyonik elin kinematik şeması: her biri üç eklemli beş parmak, ISO 9409-1 flanş üzerindeki aktüatör paketine giden tendonlar",
+    "hand.svgHead": "15 serbestlik derecesi",
+    "hand.svgSub": "5 parmak × 3 eklem, tendon tahrikli",
+    "hand.svgDip": "DIP eklemi",
+    "hand.svgPip": "PIP eklemi",
+    "hand.svgMcp": "MCP eklemi",
+    "hand.svgTendon": "Tendon güzergâhı",
+    "hand.svgPack": "Aktüatör paketi, STM32F4 sürücü",
+    "hand.svgFlange": "UR10'a ISO 9409-1 flanş",
+
+    "conv.badge": "AB MATISSE projesi",
+    "conv.kind": "Endüstriyel sanal ikiz ve HIL test düzeneği",
+    "conv.name": "Konveyör Takip Sanal İkizi",
+    "conv.short": "Lineer ray üzerindeki UR10e, hareket eden konveyördeki parçaları fotoelektrik sensörlerle algılayıp VGC10 vakum tutucuyla alır. Tek bir launch parametresi aynı ROS 2 yazılımını Gazebo'daki sanal ikizden gerçek robot hücresine taşır.",
+    "conv.long": "Bir robot hücresi ve onunla senkron çalışan Gazebo ikizi. Yedinci eksen lineer ray üzerindeki UR10e hareket eden konveyördeki parçaları takip eder; fotoelektrik sensör alma işlemini başlatır, VGC10 vakum tutucu parçayı alır. Yörüngeler, sensörler ve vakum komutları uygulama kodu değişmeden simülasyon ile gerçek donanım arasında geçiş yapar.",
+    "conv.status": "2. aşama: Gazebo ikizi ve gerçek hücre (HIL)",
+    "conv.credit": "<a href=\"https://github.com/emirArn\" target=\"_blank\" rel=\"noopener\">@emirArn</a> tarafından, AB destekli <a href=\"https://cordis.europa.eu/project/id/101140216\" target=\"_blank\" rel=\"noopener\">MATISSE</a> projesi (Horizon Europe, KDT JU) kapsamında <b>ESOGÜ IFARLAB</b>'da geliştirildi.",
+    "conv.videoAria": "Gazebo kaydı: UR10e hareket eden konveyörden vakum tutucuyla parça alıyor",
+    "conv.videoNote": "Gazebo Sim kaydı, gerçek hız",
+    "conv.cordis": "CORDIS'te MATISSE",
+    "conv.robots": "Yedinci eksen lineer ray üzerinde UR10e",
+    "conv.effector": "VGC10 vakum tutucu",
+    "conv.sensing": "Fotoelektrik başlangıç sensörü, hat sonu lazer tarama, temas sensörü",
+    "conv.v1": "Konveyör takibi ve hareket eden parçaların yakalanması.",
+    "conv.v2": "Vakum geri beslemeli, sensörle tetiklenen al-bırak yörüngeleri.",
+    "conv.v3": "Tüm hücrenin tek bir launch argümanıyla simülasyon ve gerçek donanım arasında geçişi.",
+    "spec.robot": "Robot",
+    "conv.tech": "Kullanılan teknolojiler",
+    "conv.tPlugin": "C++ vakum eklentisi",
+    "conv.tGripper": "VGC10 vakum tutucu",
+    "conv.tSensor": "Fotoelektrik sensörler",
+    "spec.effector": "Uç işlevci",
+    "spec.plan": "Hareket planlama",
+    "spec.sensing": "Algılama",
+    "idea.title": "Sıradaki proje seninki olabilir",
+    "idea.desc": "Bir robot, sensör sistemi ya da araç fikrin mi var? Ekibe getir. Yeni projeler, sahiplenmeye hazır biri olduğunda başlar.",
+    "idea.btn": "Proje öner",
+    "idea.s1": "Fikrini ve neyi çözdüğünü yaz.",
+    "idea.s2": "Üç disiplinden ekip arkadaşlarıyla kapsamı netleştir.",
+    "idea.s3": "Repo açılır, 1. aşama simülasyonla başlar.",
+
+    "oss.kicker": "Açık kaynak",
+    "oss.title": "Geliştirdiğimiz her şey GitHub'da.",
+    "oss.desc": "Klonla, kendi simülatöründe çalıştır, issue aç ya da pull request gönder. Ekibi tanımanın en iyi yolu kodumuzu okumak.",
+    "oss.l1": "<b>morphobot-ros2</b>: ROS 2 çalışma alanı, kontrol düğümleri ve Gazebo simülasyonları",
+    "oss.l2": "<b>morphorobot-firmware</b>: STM32 gömülü yazılımı ve bare-metal C/C++ sürücüleri",
+    "oss.l3": "Projeler olgunlaştıkça CAD ve biyonik el dahil daha fazla repo",
+    "oss.l4": "<b>VGC10-Vacuum-Gripper</b>: konveyör takip ikizi ve Gazebo vakum eklentisi (MATISSE)",
+    "oss.copy": "Kopyala",
+    "oss.btn": "Eternal-Morph'u GitHub'da takip et",
+
+    "why.kicker": "Bize katıl",
+    "why.title": "Mühendisler neden Eternal-Morph'a katılıyor",
+    "why.desc": "Sadece bir ödevi bitirmeyeceksin. Her katmanda çalışan bir robotun ortaya çıkmasına katkı vereceksin.",
+    "why.w1.t": "Robotun tamamında çalış",
+    "why.w1.d": "Senin parçanın diğerlerini nasıl etkilediğini gör. Makineciler ROS 2 öğrenir, yazılımcılar donanım öğrenir.",
+    "why.w2.t": "Endüstri araçlarını kullan",
+    "why.w2.d": "SolidWorks, ANSYS, STM32, ROS 2, Gazebo ve Isaac Sim: profesyonel robotikte kullanılan aynı araç seti.",
+    "why.w3.t": "Herkese açık bir portföy oluştur",
+    "why.w3.d": "Commit'lerin, modellerin ve kartların GitHub'da senin adınla durur. Her başvuruna link olarak ekle.",
+    "why.w4.t": "Birbirinden öğren",
+    "why.w4.d": "Disiplinler arası tasarım incelemeleri, ortak dokümantasyon ve gerekçesini anlatan takım arkadaşları.",
+
+    "roles.title": "Açık pozisyonlar",
+    "roles.desc": "Robotik deneyimi şart değil. Merak ve üretmeye ayıracak zaman şart.",
+    "roles.mech.t": "Mekanik tasarım mühendisi",
+    "roles.mech.d": "Mekanizmaları CAD'de modelle, gerilme ve akış analizlerini yap, montajları simülasyon için URDF'ye dönüştür.",
+    "roles.elec.t": "Gömülü elektronik mühendisi",
+    "roles.elec.d": "Kontrol kartları tasarla, gerçek zamanlı gömülü yazılım yaz, motor ve sensörleri CAN hattıyla bağla.",
+    "roles.soft.t": "Robotik yazılım mühendisi",
+    "roles.soft.d": "Kontrol, kestirim ve planlama için ROS 2 düğümleri geliştir; Gazebo ve Isaac Sim'de test et.",
+    "roles.apply": "Bu alana başvur",
+
+    "cta.title": "Bir sonraki robotu birlikte yapalım.",
+    "cta.desc": "Makine, elektrik-elektronik ve yazılım mühendisliği öğrencileri ve mezunları başvurabilir. Ne üzerinde çalışmak istediğini bize anlat.",
+    "cta.apply": "Ekibe başvur",
+    "cta.gh": "GitHub'da takip et",
+
+    "projPage.title": "Üç disiplinin aynı anda inşa ettiği robotlar",
+    "projPage.lead": "Erken simülasyondan gerçek robot hücresine üç proje. Konsept çizim yok: render'lar URDF modellerimizden, konveyör ikizi ise gerçek bir Gazebo kaydı.",
+    "gal.park": "Bacaklar katlı, tüm eklemler 0 rad",
+    "gal.drive": "Tekerlek bacakları ±90°, dört tekerlekten çekiş",
+    "gal.fly": "Kollar kilitli, dikey kalkış için dört rotor",
+
+    "spec.caption": "Teknik özellikler",
+    "spec.cad": "CAD ve modelleme",
+    "spec.sim": "Simülasyon",
+    "spec.embedded": "Gömülü kontrol",
+    "spec.stab": "Stabilizasyon",
+    "spec.status": "Durum",
+    "spec.mount": "Bağlantı",
+    "spec.ik": "Ters kinematik",
+    "spec.actuation": "Tahrik",
+    "spec.comms": "Haberleşme",
+    "spec.processor": "İşlemci",
+    "spec.validating": "Şu an doğrulananlar",
+    "cmp.title": "Yan yana",
+    "cmp.desc": "Mantıklı olduğu yerde ortak araçlar, işin gerektirdiği yerde farklı donanım.",
+    "cmp.mComms": "CAN 2.0B, UART telemetri",
+    "cmp.hComms": "URScript, ISO 9409-1 flanş",
+    "cmp.mCpu": "STM32H7, Arm Cortex-M7",
+    "cmp.hCpu": "STM32F4 gerçek zamanlı motor sürücüsü",
+
+    "appr.title": "Tek robot, üç disiplin, sıfır devir teslim",
+    "appr.lead": "Bir robotu tek bir sistem olarak ele alıyoruz. Her tasarım kararı bize malzemeye mal olmadan önce simülasyonda kontrol edilir ve her sonuç açıkça paylaşılır.",
+    "appr.p1.title": "Birlikte tasarlanır",
+    "appr.p1.desc": "CAD, devre kartları ve ROS 2 yazılımı ilk günden ortak arayüzlere göre geliştirilir: geometri için URDF, sinyaller için CAN hattı, bağlantı için ISO flanşlar. Entegrasyon sorunları erken, yani ucuzken ortaya çıkar.",
+    "appr.p2.title": "Üretmeden önce simüle edilir",
+    "appr.p2.desc": "Atalet, aerodinamik sürüklenme ve eklem torkları Gazebo ve Isaac Sim'de, gerilme ve akış ise ANSYS'te kontrol edilir. Üretim ancak sanal ikiz doğru davrandığında başlar.",
+    "appr.p3.title": "Varsayılan olarak açık",
+    "appr.p3.desc": "ROS 2 çalışma alanımız, simülasyonlarımız ve gömülü yazılımımız GitHub'da yayımlanır; herkes inceleyebilir, kullanabilir ve geliştirebilir. Projeler olgunlaştıkça devamı gelir.",
+
+    "contact.title": "Bizimle robot geliştir",
+    "contact.lead": "Bir ekibe katılmak, yeni bir proje önermek ya da iş birliği ve sponsorluk konuşmak için yaz. Her mesaja yanıt veriyoruz.",
+    "contact.infoTitle": "Bize ulaşın",
+    "contact.infoDesc": "Üniversite öğrencileri, araştırmacılar ve sanayi ortaklarıyla çalışıyoruz. Genellikle birkaç gün içinde yanıt veririz.",
+    "contact.email": "E-posta",
+    "contact.loc": "Konum",
+    "contact.locVal": "Türkiye, uzaktan ve yüz yüze",
+    "contact.rolesTitle": "Aradığımız kişiler",
+    "contact.r1": "Mekanik tasarım: CAD, FEA ve CFD",
+    "contact.r2": "Gömülü elektronik: STM32, PCB tasarımı, CAN hattı",
+    "contact.r3": "Robotik yazılım: ROS 2, simülasyon, kontrol",
+
+    "form.title": "Mesaj gönder",
+    "form.desc": "Başvuru yapıyorsan bölümünü, sınıfını ve ne üzerinde çalışmak istediğini yaz.",
+    "form.area": "Konu nedir?",
+    "form.areaIdea": "Proje fikri",
+    "form.areaCollab": "İş birliği veya sponsorluk",
+    "form.name": "Ad soyad veya kurum",
+    "form.email": "E-posta",
+    "form.dept": "Bölüm veya alan",
+    "form.deptPh": "Makine Mühendisliği, 3. sınıf",
+    "form.subject": "Konu başlığı",
+    "form.subjectVal": "Eternal-Morph ekibine başvuru",
+    "form.msg": "Mesaj",
+    "form.msgPh": "Geçmişin, ilgilendiğin disiplin ve daha önce çalıştığın projeler. GitHub ya da portföy linki eklemen iyi olur.",
+    "form.submit": "Mesajı gönder",
+    "form.note": "Doğrudan eternalmorph26@gmail.com adresine gider"
 };
 
-const I18N_EN = {};
-let currentEmLang = "en";
-const emLangListeners = [];
-
-window.getEmLang = function () {
-    return currentEmLang;
+const MSG = {
+    en: {
+        modes: {
+            default_mode: ["Parked", "All joints at their 0 rad reference. Rotors off."],
+            ground_mode: ["Driving", "Wheel legs swing out to ±90° for four-wheel ground drive."],
+            air_mode: ["Flying", "Arms lock at ±90° for vertical take-off. All four rotors spin up."]
+        },
+        on: "on", off: "off",
+        loading: pct => `Loading the 3D model (${pct}%)`,
+        loadFail: "The 3D model could not be loaded here. Showing a render instead.",
+        sending: "Sending…",
+        sent: "Message sent. We will reply to the email address you gave.",
+        failed: `Message not sent. Check your connection and try again, or email ${EMAIL} directly.`,
+        invalid: "Fill in every field and use a valid email address.",
+        copied: "Copied",
+        repos: n => `${n} public repositories`,
+        updated: "Updated",
+        ghFail: "Live repository data could not be loaded. Browse everything on GitHub.",
+        ghOpen: "Open on GitHub",
+        noDesc: "No description yet.",
+        subjects: { Mechanical: "Application: mechanical team", Electronics: "Application: electronics team", Software: "Application: software team", "Project idea": "Project proposal", Collaboration: "Collaboration / sponsorship" },
+        steps: [
+            ["Concept and requirements", "Every project starts with a mission: what the robot must do, in which environment, at what mass and power budget. All three disciplines sign off on the same requirement list.", "Shared requirement docs, GitHub issues", "Requirement list and system budget", "All disciplines"],
+            ["CAD design", "The mechanical team models the robot parametrically, with mass, materials and joint limits, so every change flows straight into analysis and simulation.", "SolidWorks, Fusion 360", "Parametric assembly", "Mechanical, with electronics for board and cable space"],
+            ["Structural and flow analysis", "Loads, stresses and airflow are checked in ANSYS. For Morphorobot this gives the lift and drag coefficients used later in simulation.", "ANSYS FEA and CFD", "Stress results, lift and drag coefficients", "Mechanical"],
+            ["Robot description (URDF)", "The assembly is exported as URDF/Xacro with real mass, inertia and joint definitions. This file is the contract between mechanical and software.", "URDF, Xacro, ROS 2", "Robot description with meshes", "Mechanical and software"],
+            ["Simulation and control", "The URDF model runs in Gazebo and Isaac Sim. ROS 2 controllers for each mode are written and tuned against the simulated physics, including the ground-to-flight transition.", "ROS 2 Humble, Gazebo, Isaac Sim, C++, Python", "Validated controllers and test logs", "Software, with mechanical feedback"],
+            ["Embedded hardware in the loop", "Our STM32 boards connect to the running simulation over CAN bus, so real firmware drives the virtual robot before it ever drives a real one. Our conveyor tracking twin (MATISSE) already runs this way on a real UR10e cell.", "STM32H7 / F4, CAN 2.0B, FreeRTOS", "Firmware proven against the digital twin", "Electronics and software"],
+            ["Prototype and field tests", "Designs that pass are built with CNC machining, 3D printing, carbon fibre and custom PCBs, then tested outdoors against the same scenarios used in simulation.", "CNC, 3D printing, carbon fibre, PCB fabrication", "Working prototype and field data", "All disciplines"]
+        ]
+    },
+    tr: {
+        modes: {
+            default_mode: ["Park halinde", "Tüm eklemler 0 rad referansında, rotorlar kapalı."],
+            ground_mode: ["Sürüş modunda", "Tekerlek bacakları dört tekerlekli sürüş için ±90° açılır."],
+            air_mode: ["Uçuş modunda", "Kollar dikey kalkış için ±90°'de kilitlenir, dört rotor da devreye girer."]
+        },
+        on: "açık", off: "kapalı",
+        loading: pct => `3B model yükleniyor (%${pct})`,
+        loadFail: "3B model burada yüklenemedi, yerine render gösteriliyor.",
+        sending: "Gönderiliyor…",
+        sent: "Mesajın gönderildi. Verdiğin e-posta adresine yanıt vereceğiz.",
+        failed: `Mesaj gönderilemedi. Bağlantını kontrol edip tekrar dene ya da doğrudan ${EMAIL} adresine yaz.`,
+        invalid: "Tüm alanları doldur ve geçerli bir e-posta adresi gir.",
+        copied: "Kopyalandı",
+        repos: n => `${n} açık repo`,
+        updated: "Güncellendi",
+        ghFail: "Canlı repo verisi yüklenemedi. Hepsini GitHub'da inceleyebilirsin.",
+        ghOpen: "GitHub'da aç",
+        noDesc: "Henüz açıklama yok.",
+        subjects: { Mechanical: "Başvuru: makine ekibi", Electronics: "Başvuru: elektronik ekibi", Software: "Başvuru: yazılım ekibi", "Project idea": "Proje önerisi", Collaboration: "İş birliği / sponsorluk" },
+        steps: [
+            ["Konsept ve gereksinimler", "Her proje bir görevle başlar: robot neyi, hangi ortamda, hangi kütle ve güç bütçesiyle yapmalı. Üç disiplin de aynı gereksinim listesini onaylar.", "Ortak gereksinim dokümanları, GitHub issue'ları", "Gereksinim listesi ve sistem bütçesi", "Tüm disiplinler"],
+            ["CAD tasarımı", "Makine ekibi robotu kütle, malzeme ve eklem limitleriyle parametrik olarak modeller; her değişiklik doğrudan analize ve simülasyona akar.", "SolidWorks, Fusion 360", "Parametrik montaj", "Makine; kart ve kablo yerleşimi için elektronikle birlikte"],
+            ["Yapısal ve akış analizi", "Yükler, gerilmeler ve hava akışı ANSYS'te kontrol edilir. Morphorobot için bu adım, simülasyonda kullanılan kaldırma ve sürüklenme katsayılarını verir.", "ANSYS FEA ve CFD", "Gerilme sonuçları, kaldırma ve sürüklenme katsayıları", "Makine"],
+            ["Robot tanımı (URDF)", "Montaj; gerçek kütle, atalet ve eklem tanımlarıyla URDF/Xacro olarak dışa aktarılır. Bu dosya makine ve yazılım arasındaki sözleşmedir.", "URDF, Xacro, ROS 2", "Mesh'leriyle robot tanımı", "Makine ve yazılım"],
+            ["Simülasyon ve kontrol", "URDF modeli Gazebo ve Isaac Sim'de çalışır. Her mod için ROS 2 kontrolcüleri, karadan uçuşa geçiş dahil, simüle edilen fiziğe karşı yazılır ve ayarlanır.", "ROS 2 Humble, Gazebo, Isaac Sim, C++, Python", "Doğrulanmış kontrolcüler ve test kayıtları", "Yazılım; makineden geri bildirimle"],
+            ["Döngüde gömülü donanım", "STM32 kartlarımız CAN hattı üzerinden çalışan simülasyona bağlanır; gerçek gömülü yazılım, gerçek robotu sürmeden önce sanal robotu sürer. Konveyör takip ikizimiz (MATISSE) gerçek bir UR10e hücresinde bu şekilde çalışıyor.", "STM32H7 / F4, CAN 2.0B, FreeRTOS", "Sanal ikize karşı doğrulanmış gömülü yazılım", "Elektronik ve yazılım"],
+            ["Prototip ve saha testleri", "Testleri geçen tasarımlar CNC işleme, 3B baskı, karbon fiber ve özel PCB'lerle üretilir, ardından simülasyondaki senaryoların aynısıyla sahada test edilir.", "CNC, 3B baskı, karbon fiber, PCB üretimi", "Çalışan prototip ve saha verisi", "Tüm disiplinler"]
+        ]
+    }
 };
 
-window.onEmLangChange = function (fn) {
-    if (typeof fn === "function") emLangListeners.push(fn);
-};
+/* ---------- 1. Language ---------- */
 
-window.setEmLang = function (lang) {
-    const normalized = lang === "tr" ? "tr" : "en";
-    currentEmLang = normalized;
-    try {
-        localStorage.setItem("em_lang", normalized);
-    } catch (e) {}
+const EN = {};
+let lang = "en";
+const langListeners = [];
+const t = () => MSG[lang];
 
-    document.documentElement.lang = normalized;
+function applyLang(next) {
+    lang = next === "tr" ? "tr" : "en";
+    try { localStorage.setItem("em_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
 
-    document.querySelectorAll(".em-lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-lang") === normalized);
+    const swap = (attr, read, write) => {
+        document.querySelectorAll(`[${attr}]`).forEach(el => {
+            const key = el.getAttribute(attr);
+            const store = attr + "|" + key;
+            if (EN[store] === undefined) EN[store] = read(el);
+            write(el, lang === "tr" && TR[key] !== undefined ? TR[key] : EN[store]);
+        });
+    };
+    swap("data-i18n", el => el.textContent, (el, v) => { if (el.tagName === "TITLE") document.title = v; else el.textContent = v; });
+    swap("data-i18n-html", el => el.innerHTML, (el, v) => { el.innerHTML = v; });
+    swap("data-i18n-placeholder", el => el.getAttribute("placeholder") || "", (el, v) => el.setAttribute("placeholder", v));
+    swap("data-i18n-value", el => el.value, (el, v) => { if (!el.dataset.touched) el.value = v; });
+    swap("data-i18n-alt", el => el.getAttribute("alt") || "", (el, v) => el.setAttribute("alt", v));
+    swap("data-i18n-aria", el => el.getAttribute("aria-label") || "", (el, v) => el.setAttribute("aria-label", v));
+
+    stripStops();
+    langListeners.forEach(fn => { try { fn(lang); } catch (e) {} });
+}
+
+// Headings get their full stop from CSS (a coloured dot), so drop any typed one.
+const STOP_SEL = ".hero h1 > .h1-solid, .section-head h2, .about-grid h2, .oss-intro h2, .cta-band h2, .page-hero h1, .flag-text h3, .detail-intro h2";
+function stripStops() {
+    document.querySelectorAll(STOP_SEL).forEach(el => {
+        if (el.children.length) return;
+        const t = el.textContent.trim();
+        if (t.endsWith(".")) el.textContent = t.slice(0, -1);
     });
+}
 
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N_EN[key] === undefined) I18N_EN[key] = el.textContent;
-        const val = normalized === "tr" ? (I18N_TR[key] ?? I18N_EN[key]) : I18N_EN[key];
-        if (el.tagName === "TITLE") {
-            document.title = val;
-        } else {
-            el.textContent = val;
-        }
-    });
-
-    document.querySelectorAll("[data-i18n-html]").forEach(el => {
-        const key = el.getAttribute("data-i18n-html");
-        if (I18N_EN[key] === undefined) I18N_EN[key] = el.innerHTML;
-        el.innerHTML = normalized === "tr" ? (I18N_TR[key] ?? I18N_EN[key]) : I18N_EN[key];
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        if (I18N_EN[key] === undefined) I18N_EN[key] = el.getAttribute("placeholder") || "";
-        el.setAttribute("placeholder", normalized === "tr" ? (I18N_TR[key] ?? I18N_EN[key]) : I18N_EN[key]);
-    });
-
-    document.querySelectorAll("[data-i18n-value]").forEach(el => {
-        const key = el.getAttribute("data-i18n-value");
-        if (I18N_EN[key] === undefined) I18N_EN[key] = el.value;
-        el.value = normalized === "tr" ? (I18N_TR[key] ?? I18N_EN[key]) : I18N_EN[key];
-    });
-
-    document.querySelectorAll(".em-stat-number").forEach(stat => {
-        const suffixAttr = normalized === "tr" ? "data-suffix-tr" : "data-suffix-en";
-        const newSuffix = stat.getAttribute(suffixAttr);
-        if (newSuffix !== null) {
-            stat.setAttribute("data-suffix", newSuffix);
-            if (stat.dataset.animatedDone === "1") {
-                stat.textContent = stat.getAttribute("data-target") + newSuffix;
-            }
-        }
-    });
-
-    emLangListeners.forEach(fn => {
-        try { fn(normalized); } catch (e) {}
-    });
-};
-
-function initI18n() {
+function initLang() {
     let saved = "en";
     try {
+        // English by default; only a language the visitor picked with the EN/TR switch is remembered.
         saved = localStorage.getItem("em_lang") || "en";
     } catch (e) {}
-
-    document.querySelectorAll(".em-lang-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            window.setEmLang(btn.getAttribute("data-lang"));
-        });
-    });
-
-    window.setEmLang(saved);
+    document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.querySelectorAll("[data-i18n-value]").forEach(el => el.addEventListener("input", () => { el.dataset.touched = "1"; }));
+    applyLang(saved);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    initI18n();
-    initHeaderScroll();
-    initMobileMenu();
-    initModeSimulator();
-    initStatsCounter();
-    initModals();
-    initSmoothScroll();
-    initScrollSpyAndNavHighlight();
-    initTerminalLogStream();
-    initArchitectureExplorer();
-    initLiveTelemetryTicker();
-    initPromoVideo();
-    initOptimized3DViewer();
-});
+/* ---------- 2. Header, menu, reveal ---------- */
 
-function initPromoVideo() {
-    const video = document.getElementById("em-promo-video");
-    const muteBtn = document.getElementById("btn-video-mute");
-    if (!video) return;
-
-    function syncMuteBtn() {
-        if (!muteBtn) return;
-        const isTr = (window.getEmLang ? window.getEmLang() : "en") === "tr";
-        if (video.muted) {
-            muteBtn.classList.remove("unmuted");
-            muteBtn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i> <span>${isTr ? "Sesi Aç" : "Unmute"}</span>`;
-        } else {
-            muteBtn.classList.add("unmuted");
-            muteBtn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>${isTr ? "Sessize Al" : "Mute"}</span>`;
-        }
-    }
-
-    if (muteBtn) {
-        muteBtn.addEventListener("click", () => {
-            video.muted = !video.muted;
-            if (!video.muted && video.paused) {
-                video.play().catch(() => {});
-            }
-            syncMuteBtn();
-        });
-        video.addEventListener("volumechange", syncMuteBtn);
-        if (window.onEmLangChange) {
-            window.onEmLangChange(syncMuteBtn);
-        }
-        syncMuteBtn();
-    }
-
-    if (typeof IntersectionObserver !== "undefined") {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    video.play().catch(() => {});
-                } else if (!video.paused) {
-                    video.pause();
-                }
-            });
-        }, { threshold: 0.35 });
-
-        observer.observe(video);
-    }
-}
-
-/* 1. Throttled Header Scroll Effect */
-function initHeaderScroll() {
+function initHeader() {
     const header = document.getElementById("header");
-    if (!header) return;
-    
-    let ticking = false;
-    window.addEventListener("scroll", () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                if (window.scrollY > 30) {
-                    header.classList.add("scrolled");
-                } else {
-                    header.classList.remove("scrolled");
-                }
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }, { passive: true });
-}
-
-/* 2. Mobile Menu Drawer */
-function initMobileMenu() {
-    const menuToggle = document.getElementById("menu-toggle");
-    const navMenu = document.getElementById("nav-menu");
-
-    if (menuToggle && navMenu) {
-        menuToggle.addEventListener("click", () => {
-            navMenu.classList.toggle("active");
-            const icon = menuToggle.querySelector("i");
-            if (icon) {
-                if (navMenu.classList.contains("active")) {
-                    icon.classList.remove("fa-bars");
-                    icon.classList.add("fa-xmark");
-                } else {
-                    icon.classList.remove("fa-xmark");
-                    icon.classList.add("fa-bars");
-                }
-            }
-        });
-
-        document.querySelectorAll(".em-nav-link").forEach(link => {
-            link.addEventListener("click", () => {
-                navMenu.classList.remove("active");
-                const icon = menuToggle.querySelector("i");
-                if (icon) {
-                    icon.classList.remove("fa-xmark");
-                    icon.classList.add("fa-bars");
-                }
-            });
-        });
+    if (header) {
+        const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
     }
+    const btn = document.getElementById("menu-btn");
+    const nav = document.getElementById("nav");
+    if (!btn || !nav) return;
+    const setOpen = open => {
+        document.body.classList.toggle("menu-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+    };
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 860) setOpen(false); }, { passive: true });
 }
 
-/* 3. Real-Time Dynamic ScrollSpy & Nav Highlighting */
-function initScrollSpyAndNavHighlight() {
-    const currentPath = window.location.pathname.replace(/\/index\.html$/, "/");
-    const navLinks = document.querySelectorAll(".em-nav-link");
-    
-    // If on a subpage (e.g. /information/, /projects/, /contact/), highlight only that page
-    if (currentPath !== "/" && currentPath !== "") {
-        navLinks.forEach(link => {
-            const href = link.getAttribute("href");
-            if (href === currentPath || (currentPath.startsWith(href) && href !== "/")) {
-                link.classList.add("active");
-            } else {
-                link.classList.remove("active");
-            }
-        });
+/* Home page: highlight the nav item for the section in view */
+function initScrollSpy() {
+    const links = [...document.querySelectorAll(".nav a[data-spy]")];
+    if (!links.length || !document.getElementById("projects")) return;
+    const owner = {};
+    links.forEach(a => a.dataset.spy.split(" ").forEach(id => { owner[id] = a; }));
+    const sections = Object.keys(owner).map(id => document.getElementById(id)).filter(Boolean)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const line = window.innerHeight * 0.35;
+        let active = null;
+        sections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) active = owner[sec.id]; });
+        // at the very bottom of the page, light the last item
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = owner[sections[sections.length - 1].id];
+        links.forEach(a => a.classList.toggle("is-active", a === active));
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+}
+
+/* Count numbers up when the facts row scrolls into view */
+function initCountUp() {
+    const nums = [...document.querySelectorAll(".fact b")].filter(b => /^\d+$/.test(b.textContent.trim()));
+    if (!nums.length || !("IntersectionObserver" in window)) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const run = el => {
+        const target = parseInt(el.textContent.trim(), 10);
+        if (reduce || !target) return;
+        const t0 = performance.now(), dur = 1100 + target * 60;
+        const step = now => {
+            const p = Math.min(1, (now - t0) / dur);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+        };
+        el.textContent = "0";
+        requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+    }), { threshold: 0.6 });
+    nums.forEach(n => io.observe(n));
+}
+
+/* Hero: morph the discipline word every couple of seconds */
+function initRotator() {
+    const track = document.getElementById("rot-track");
+    if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const words = track.children.length;            // last one is a clone of the first
+    let i = 0;
+    setInterval(() => {
+        if (document.hidden) return;
+        i++;
+        track.classList.remove("no-anim");
+        track.style.transform = `translateY(${-i * 1.06}em)`;
+        if (i === words - 1) {
+            setTimeout(() => {                          // jump back to the real first word unseen
+                track.classList.add("no-anim");
+                track.style.transform = "translateY(0)";
+                i = 0;
+            }, 550);
+        }
+    }, 1500);
+}
+
+function initReveal() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+}
+
+/* ---------- 3. Morphorobot 3D stage ---------- */
+
+const MODE_TARGETS = {
+    default_mode: { sol_on_ground_mode: 0, sol_on_air_mode: 0, sag_on_ground_mode: 0, sag_on_air_mode: 0,
+                    sol_arka_ground_mode: 0, sol_arka_air_mode: 0, sag_arka_ground_mode: 0, sag_arka_air_mode: 0 },
+    ground_mode:  { sol_on_ground_mode: 1.5708, sol_on_air_mode: 0, sag_on_ground_mode: -1.5708, sag_on_air_mode: 0,
+                    sol_arka_ground_mode: -1.5708, sol_arka_air_mode: 0, sag_arka_ground_mode: 1.5708, sag_arka_air_mode: 0 },
+    air_mode:     { sol_on_ground_mode: 1.5708, sol_on_air_mode: -1.5708, sag_on_ground_mode: -1.5708, sag_on_air_mode: 1.5708,
+                    sol_arka_ground_mode: -1.5708, sol_arka_air_mode: 1.5708, sag_arka_ground_mode: 1.5708, sag_arka_air_mode: -1.5708 }
+};
+const DEMO = ["ground_mode", "air_mode", "ground_mode", "default_mode"];
+const DEMO_HOLD = 3600;
+
+function initModel() {
+    const box = document.getElementById("stage-canvas");
+    if (!box) return;
+
+    const loading = document.getElementById("stage-loading");
+    const bar = document.getElementById("stage-bar");
+    const loadText = loading ? loading.querySelector("span") : null;
+    const titleEl = document.getElementById("mode-title");
+    const descEl = document.getElementById("mode-desc");
+    const telLeg = document.getElementById("tel-leg");
+    const telArm = document.getElementById("tel-arm");
+    const telRotor = document.getElementById("tel-rotor");
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const wireBtn = document.getElementById("btn-wire");
+    const hint = document.getElementById("drag-hint");
+    const callouts = [...document.querySelectorAll(".callout")];
+
+    let shownMode = "default_mode";
+    const showMode = mode => {
+        shownMode = mode;
+        const [title, desc] = t().modes[mode];
+        if (titleEl) titleEl.textContent = title;
+        if (descEl) descEl.textContent = desc;
+        callouts.forEach(c => c.classList.toggle("is-off", !c.dataset.modes.split(" ").includes(mode)));
+    };
+    langListeners.push(() => showMode(shownMode));
+    showMode("default_mode");
+
+    const fallback = () => {
+        if (loading) loading.remove();
+        if (hint) hint.remove();
+        callouts.forEach(c => c.remove());
+        if (box.querySelector(".stage-fallback")) return;
+        const im = document.createElement("img");
+        im.className = "stage-fallback";
+        im.src = "/assets/render-fly-low.webp";
+        im.alt = "Morphorobot";
+        box.appendChild(im);
+        box.style.cursor = "default";
+        document.querySelectorAll(".modes, #btn-wire, .telemetry").forEach(el => el.setAttribute("hidden", ""));
+        if (descEl) descEl.textContent = t().loadFail;
+        if (titleEl) titleEl.textContent = "Morphorobot";
+    };
+
+    if (typeof THREE === "undefined" || typeof URDFLoader === "undefined" || !THREE.STLLoader || !THREE.OrbitControls) {
+        fallback();
         return;
     }
 
-    // On Homepage ("/"), dynamically switch active button based on scroll position
-    const linkHome = document.querySelector('.em-nav-link[data-nav="hero"]') || navLinks[0];
-    const linkVision = document.querySelector('.em-nav-link[data-nav="vizyon"]') || navLinks[1];
-    const linkProjects = document.querySelector('.em-nav-link[data-nav="projeler"]') || navLinks[2];
-    const linkContact = document.querySelector('.em-nav-link[data-nav="katil"]') || navLinks[3];
-
-    function updateActiveSection() {
-        const scrollY = window.scrollY;
-        const windowHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-
-        const secHero = document.getElementById("hero");
-        const secVision = document.getElementById("vizyon");
-        const secProjects = document.getElementById("projeler");
-        const secContact = document.getElementById("katil");
-
-        // Calculate positions
-        const heroTop = secHero ? secHero.offsetTop : 0;
-        const visionTop = secVision ? secVision.offsetTop - 140 : 800;
-        const projectsTop = secProjects ? secProjects.offsetTop - 140 : 1600;
-        const contactTop = secContact ? secContact.offsetTop - 140 : 2400;
-
-        // Reset all
-        navLinks.forEach(l => l.classList.remove("active"));
-
-        // Check if near bottom of page
-        if (scrollY + windowHeight >= docHeight - 80) {
-            if (linkContact) linkContact.classList.add("active");
-        } else if (scrollY >= contactTop) {
-            if (linkContact) linkContact.classList.add("active");
-        } else if (scrollY >= projectsTop) {
-            if (linkProjects) linkProjects.classList.add("active");
-        } else if (scrollY >= visionTop) {
-            if (linkVision) linkVision.classList.add("active");
-        } else {
-            if (linkHome) linkHome.classList.add("active");
-        }
-    }
-
-    let ticking = false;
-    window.addEventListener("scroll", () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                updateActiveSection();
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }, { passive: true });
-
-    updateActiveSection();
-}
-
-/* 4. Morphorobot Mode Simulator (works on both Home 3D and /projects/ page) */
-window.updateEmModeDisplay = function(mode) {
-    let normalized = mode;
-    if (normalized === "land") normalized = "ground_mode";
-    if (normalized === "air") normalized = "air_mode";
-    if (normalized === "default") normalized = "default_mode";
-
-    const modeTitle = document.getElementById("mode-title");
-    const modeDesc = document.getElementById("mode-desc");
-    if (!modeTitle || !modeDesc) return;
-
-    const lang = window.getEmLang ? window.getEmLang() : "en";
-    const labels = {
-        en: {
-            default_mode: {
-                title: "DEFAULT / PARK MODE (SIM)",
-                desc: "System in nominal standby state. All joint angles are locked at the 0.0 rad nominal reference position."
-            },
-            ground_mode: {
-                title: "GROUND DRIVE DYNAMICS (SIM)",
-                desc: "Wheel legs opened to 90° (±1.5708 rad) driving geometry. 4-wheel differential ground traction is being simulated."
-            },
-            air_mode: {
-                title: "VTOL FLIGHT DYNAMICS (SIM)",
-                desc: "Arms locked to aerodynamic VTOL flight angle (±1.5708 rad). All 4 rotors at full RPM for vertical thrust."
-            }
-        },
-        tr: {
-            default_mode: {
-                title: "DEFAULT / PARK MODU (SIM)",
-                desc: "Sistem nominal bekleme durumunda. Tüm eklem açıları 0.0 radyan nominal referans pozisyonunda kilitli."
-            },
-            ground_mode: {
-                title: "KARA SÜRÜŞ DİNAMİĞİ (SIM)",
-                desc: "Tekerlek bacakları 90° (±1.5708 rad) sürüş geometrisine açıldı. 4 tekerlek diferansiyel zemin çekişi simüle edilmektedir."
-            },
-            air_mode: {
-                title: "VTOL UÇUŞ DİNAMİĞİ (SIM)",
-                desc: "Kollar aerodinamik VTOL uçuş açısına (±1.5708 rad) kilitlendi. 4 rotor dikey itki üretmek üzere tam devirde."
-            }
-        }
-    };
-    const entry = (labels[lang] || labels.en)[normalized];
-    if (entry) {
-        modeTitle.textContent = entry.title;
-        modeDesc.textContent = entry.desc;
-    }
-};
-
-function initModeSimulator() {
-    const simBtns = document.querySelectorAll(".em-sim-btn");
-    if (!simBtns.length) return;
-
-    let activeSimMode = "default_mode";
-
-    simBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            const mode = btn.getAttribute("data-mode");
-            activeSimMode = mode;
-            if (window.setRobotMorphMode) {
-                window.setRobotMorphMode(mode);
-            } else {
-                simBtns.forEach(b => b.classList.toggle("active", b === btn));
-                window.updateEmModeDisplay(mode);
-            }
-        });
-    });
-
-    if (window.onEmLangChange) {
-        window.onEmLangChange(() => {
-            if (!window.setRobotMorphMode) {
-                window.updateEmModeDisplay(activeSimMode);
-            }
-        });
-    }
-}
-
-/* 5. Stats Counter Animation */
-function initStatsCounter() {
-    const statNumbers = document.querySelectorAll(".em-stat-number");
-    let animated = false;
-
-    function startCounting() {
-        const statsSection = document.querySelector(".em-stats-bar");
-        if (!statsSection || animated) return;
-
-        const rect = statsSection.getBoundingClientRect();
-        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-            animated = true;
-            statNumbers.forEach(stat => {
-                const target = parseInt(stat.getAttribute("data-target"), 10);
-                const suffix = stat.getAttribute("data-suffix") || "";
-                let current = 0;
-                const duration = 1000;
-                const stepTime = 30;
-                const increment = Math.max(1, Math.ceil(target / (duration / stepTime)));
-
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        current = target;
-                        stat.dataset.animatedDone = "1";
-                        clearInterval(timer);
-                    }
-                    const currentSuffix = stat.getAttribute("data-suffix") || "";
-                    stat.textContent = current + currentSuffix;
-                }, stepTime);
-            });
-        }
-    }
-
-    window.addEventListener("scroll", startCounting, { passive: true });
-    startCounting();
-}
-
-/* 6. Smooth Scroll with Offset */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            const targetId = this.getAttribute("href");
-            if (targetId === "#") return;
-            const targetEl = document.querySelector(targetId);
-            if (targetEl) {
-                e.preventDefault();
-                const offset = 80;
-                const bodyRect = document.body.getBoundingClientRect().top;
-                const elementRect = targetEl.getBoundingClientRect().top;
-                const elementPosition = elementRect - bodyRect;
-                const offsetPosition = elementPosition - offset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
-            }
-        });
-    });
-}
-
-/* 7. Low-Overhead Log Stream */
-function initTerminalLogStream() {
-    const terminalOutput = document.getElementById("terminal-output");
-    if (!terminalOutput) return;
-
-    const logMessages = [
-        { type: "t-green", text: "[INFO] ROS2 Humble kinematic nodes synchronized (1000 Hz)" },
-        { type: "t-cyan", text: "[SIM] Gazebo physics engine stepping: dt = 0.001s" },
-        { type: "t-white", text: "[CAD] URDF mass matrices & inertia tensors loaded" },
-        { type: "t-yellow", text: "[MORPHOROBOT] VTOL pitch/roll PID state: Stable" },
-        { type: "t-purple", text: "[UR10] MoveIt2 joint trajectory planning completed" },
-        { type: "t-green", text: "[CAN-BUS] Virtual transceiver baudrate: 1 Mbps [OK]" }
-    ];
-
-    let logIndex = 0;
-    setInterval(() => {
-        const item = logMessages[logIndex % logMessages.length];
-        const p = document.createElement("p");
-        p.className = item.type;
-        p.textContent = item.text;
-        terminalOutput.appendChild(p);
-
-        const pTags = terminalOutput.querySelectorAll("p");
-        if (pTags.length > 5) {
-            pTags[0].remove();
-        }
-
-        logIndex++;
-    }, 3500);
-}
-
-/* 8. Architecture Explorer */
-function initArchitectureExplorer() {
-    const tabs = document.querySelectorAll(".em-arch-tab");
-    const displayBox = document.getElementById("arch-display-content");
-    if (!tabs.length || !displayBox) return;
-
-    const archData = {
-        en: {
-            mech: {
-                badge: "<i class='fa-solid fa-compass-drafting'></i> Layer 1: Mechanical & Aerodynamic Architecture",
-                title: "SolidWorks & Fusion 360 Parametric CAD and CFD",
-                desc: "The physical chassis, centers of mass, and joint kinematics of our projects are parametrically modeled in CAD. After completing aerodynamic flow and structural stress analyses in ANSYS, models are exported to the simulation layer in URDF/Xacro format.",
-                highlights: [
-                    "Parametric CAD Chassis & Assembly",
-                    "Aerodynamic CFD & Flow Analysis",
-                    "URDF Mass & Inertia Matrices"
-                ]
-            },
-            elec: {
-                badge: "<i class='fa-solid fa-microchip'></i> Layer 2: Hardware & Embedded Systems Architecture",
-                title: "STM32 Real-Time Control & CAN-Bus Data Link",
-                desc: "Our hardware architecture leverages high-performance STM32 microcontrollers running FreeRTOS. Sensor telemetry and motor drivers communicate in real time over industrial CAN-Bus / UART protocols.",
-                highlights: [
-                    "STM32 Real-time Motor Control",
-                    "Industrial CAN-Bus Communication",
-                    "Custom Power Distribution & BMS"
-                ]
-            },
-            soft: {
-                badge: "<i class='fa-solid fa-code'></i> Layer 3: Software, Autonomy & Simulation",
-                title: "ROS 2 Humble, MoveIt2 & Gazebo Digital Twin",
-                desc: "System software runs on modular ROS 2 Humble nodes. In Gazebo and Isaac Sim, 6-DOF kinematics and path-planning algorithms are thoroughly validated before physical manufacturing.",
-                highlights: [
-                    "ROS 2 Humble Node Architecture",
-                    "MoveIt2 Kinematic Trajectory Solver",
-                    "Gazebo & Isaac Sim Physics Verification"
-                ]
-            }
-        },
-        tr: {
-            mech: {
-                badge: "<i class='fa-solid fa-compass-drafting'></i> 1. Katman: Makine & Aerodinamik Mimarisi",
-                title: "SolidWorks & Fusion 360 Parametrik CAD ve CFD",
-                desc: "Projelerimizin fiziksel şasisi, kütle merkezleri ve eklem kinematiği CAD ortamında parametrik olarak modellenir. ANSYS ile aerodinamik akış ve gerilme analizleri tamamlandıktan sonra URDF/Xacro formatında simülasyon katmanına aktarılır.",
-                highlights: [
-                    "Parametrik CAD Şasi & Montaj",
-                    "Aerodinamik CFD & Akış Analizleri",
-                    "URDF Kütle ve Eylemsizlik Matrisleri"
-                ]
-            },
-            elec: {
-                badge: "<i class='fa-solid fa-microchip'></i> 2. Katman: Donanım & Gömülü Sistem Mimarisi",
-                title: "STM32 Real-Time Control & CAN-Bus Veri Hattı",
-                desc: "Donanım mimarisinde STM32 serisi yüksek performanslı mikrokontrolcüler ve FreeRTOS kullanılmaktadır. Sensör telemetrisi ve motor sürücüleri CAN-Bus / UART protokolleri üzerinden gerçek zamanlı olarak haberleşir.",
-                highlights: [
-                    "STM32 Real-time Motor Kontrolü",
-                    "Endüstriyel CAN-Bus İletişim Hattı",
-                    "Özel Güç Dağıtım ve BMS Tasarımı"
-                ]
-            },
-            soft: {
-                badge: "<i class='fa-solid fa-code'></i> 3. Katman: Yazılım, Otonomi & Simülasyon",
-                title: "ROS 2 Humble, MoveIt2 & Gazebo Digital Twin",
-                desc: "Sistem yazılımı mikroservis mimarisine uygun ROS 2 Humble düğümleri üzerinde koşar. Gazebo ve Isaac Sim ortamlarında robotun 6-DOF kinematiği ve yol planlama algoritmaları fiziksel üretim öncesi doğrulanır.",
-                highlights: [
-                    "ROS 2 Humble Düğüm Mimarisi",
-                    "MoveIt2 Kinematik Yörünge Çözücü",
-                    "Gazebo & Isaac Sim Fizik Doğrulaması"
-                ]
-            }
-        }
-    };
-
-    let activeArchKey = "mech";
-
-    function renderArch(archKey) {
-        const lang = window.getEmLang ? window.getEmLang() : "en";
-        const data = (archData[lang] || archData.en)[archKey];
-        if (!data) return;
-
-        displayBox.innerHTML = `
-            <div class="em-arch-info">
-                <div class="em-arch-badge">${data.badge}</div>
-                <h3>${data.title}</h3>
-                <p>${data.desc}</p>
-                <div class="em-arch-highlights-list">
-                    ${data.highlights.map(h => `<span><i class="fa-solid fa-check"></i> ${h}</span>`).join('')}
-                </div>
-            </div>
-        `;
-    }
-
-    tabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-            tabs.forEach(t => t.classList.remove("active"));
-            tab.classList.add("active");
-            activeArchKey = tab.getAttribute("data-arch");
-            renderArch(activeArchKey);
-        });
-    });
-
-    if (window.onEmLangChange) {
-        window.onEmLangChange(() => renderArch(activeArchKey));
-    }
-    renderArch(activeArchKey);
-}
-
-/* 9. Live Telemetry Ticker */
-function initLiveTelemetryTicker() {
-    const telemLatency = document.getElementById("telem-latency");
-    const telemAngle = document.getElementById("telem-angle");
-
-    if (telemLatency && telemAngle) {
-        setInterval(() => {
-            const latency = (0.35 + Math.random() * 0.15).toFixed(2);
-            telemLatency.textContent = latency + " ms";
-
-            const pitch = (Math.random() * 0.04 - 0.02).toFixed(2);
-            const roll = (Math.random() * 0.04 - 0.02).toFixed(2);
-            telemAngle.textContent = `${pitch >= 0 ? '+' : ''}${pitch}° / ${roll >= 0 ? '+' : ''}${roll}°`;
-        }, 1800);
-    }
-}
-
-/* 10. Ultra-Optimized 3D WebGL CAD Viewer with URDF & STL Loader */
-function initOptimized3DViewer() {
-    const container = document.getElementById("3d-canvas-box");
-    if (!container || typeof THREE === "undefined") return;
-
-    // Loading indicator element
-    const loaderEl = document.createElement("div");
-    loaderEl.className = "em-3d-loading";
-    const initLang = window.getEmLang ? window.getEmLang() : "en";
-    loaderEl.innerHTML = `
-        <div class="em-3d-spinner"></div>
-        <span class="em-loader-text">${initLang === "tr" ? "Morphorobot CAD & URDF Modeli Hazırlanıyor..." : "Preparing Morphorobot CAD & URDF Model..."}</span>
-    `;
-    container.appendChild(loaderEl);
-    const loaderText = loaderEl.querySelector(".em-loader-text");
-
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf8fafc);
+    const camera = new THREE.PerspectiveCamera(34, box.clientWidth / box.clientHeight, 0.02, 50);
 
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.05, 50);
-    camera.position.set(1.5, 1.2, 1.6);
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch (e) { fallback(); return; }
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(box.clientWidth, box.clientHeight);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    box.insertBefore(renderer.domElement, box.firstChild);
 
-    // Fast WebGL Renderer with capped pixel ratio (1.5x max)
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
-    if (THREE.ACESFilmicToneMapping) renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-    container.appendChild(renderer.domElement);
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.minPolarAngle = 0.3;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
+    controls.autoRotate = !reduceMotion;
+    controls.autoRotateSpeed = 0.9;
+    renderer.domElement.style.touchAction = "pan-y";
 
-    let controls;
-    if (typeof THREE.OrbitControls !== "undefined") {
-        controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.08;
-        controls.maxPolarAngle = Math.PI / 2 + 0.02;
-        controls.enablePan = true;
-    }
+    // Lighting tuned for the light stage
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d3dc, 0.95));
+    const key = new THREE.DirectionalLight(0xffffff, 1.2);
+    key.position.set(3, 6, 4);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x9fd3ff, 0.55);
+    rim.position.set(-4, 2, -3);
+    scene.add(rim);
 
-    const grid = new THREE.GridHelper(4, 20, 0x94a3b8, 0xe2e8f0);
-    grid.position.y = 0;
+    const grid = new THREE.GridHelper(1, 20, lin(0xb8c2cb), lin(0xd6dde3));
+    grid.material.transparent = true;
+    grid.material.opacity = 0.75;
     scene.add(grid);
+    scene.fog = new THREE.Fog(lin(0xf3f6f8), 2.4, 4.2);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-    scene.add(ambientLight);
+    const shadowCanvas = document.createElement("canvas");
+    shadowCanvas.width = shadowCanvas.height = 128;
+    const sctx = shadowCanvas.getContext("2d");
+    const g = sctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, "rgba(20,33,49,0.3)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, 128, 128);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.002;
+    scene.add(shadow);
 
-    const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.1);
-    dirLight1.position.set(5, 10, 7);
-    scene.add(dirLight1);
-
-    const dirLight2 = new THREE.DirectionalLight(0x94a3b8, 0.45);
-    dirLight2.position.set(-5, -2, -5);
-    scene.add(dirLight2);
-
-    const modelGroup = new THREE.Group();
-    scene.add(modelGroup);
-
-    let robot = null;
-    let autoRotate = false;
-    let isWireframe = false;
-    let isVisibleOnScreen = true;
-    let propAngle = 0;
-
-    // Premium PBR Engineering Materials for URDF Components
-    const matChassis = new THREE.MeshStandardMaterial({
-        color: 0x1e293b,
-        metalness: 0.75,
-        roughness: 0.28
-    });
-    const matMotor = new THREE.MeshStandardMaterial({
-        color: 0x090d16,
-        metalness: 0.9,
-        roughness: 0.2
-    });
-    const matPropeller = new THREE.MeshStandardMaterial({
-        color: 0x0284c7, // Aero Cyan/Blue for spinning rotors
-        metalness: 0.55,
-        roughness: 0.25
-    });
-    const matWheel = new THREE.MeshStandardMaterial({
-        color: 0x18181b, // Tire Rubber
-        metalness: 0.1,
-        roughness: 0.85
-    });
-    const matCamera = new THREE.MeshStandardMaterial({
-        color: 0x0ea5e9,
-        metalness: 0.85,
-        roughness: 0.2
-    });
-    const matLeg = new THREE.MeshStandardMaterial({
-        color: 0x334155,
-        metalness: 0.8,
-        roughness: 0.35
-    });
-
-    if (typeof URDFLoader !== "undefined" && typeof THREE.STLLoader !== "undefined") {
-        const manager = new THREE.LoadingManager();
-        let loadedCount = 0;
-        const totalMeshes = 22; // expected mesh count
-
-        manager.onProgress = function(url, loaded, total) {
-            loadedCount = loaded;
-            if (loaderText) {
-                const pct = Math.min(100, Math.round((loaded / Math.max(total, totalMeshes)) * 100));
-                const l = window.getEmLang ? window.getEmLang() : "en";
-                loaderText.textContent = l === "tr" ? `CAD Parçaları Yükleniyor... (%${pct})` : `Loading CAD Parts... (${pct}%)`;
-            }
-        };
-
-        manager.onLoad = function() {
-            if (robot) {
-                robot.updateMatrixWorld(true);
-
-                // Calculate bounding box and center accurately once all meshes are fully loaded
-                const bbox = new THREE.Box3().setFromObject(robot);
-                if (!bbox.isEmpty()) {
-                    const center = bbox.getCenter(new THREE.Vector3());
-                    const size = bbox.getSize(new THREE.Vector3());
-
-                    // Center on X and Z, place ground-contact point on grid Y = 0
-                    robot.position.x = -center.x;
-                    robot.position.z = -center.z;
-                    robot.position.y = -bbox.min.y;
-
-                    const maxDim = Math.max(size.x, size.y, size.z, 0.4);
-                    camera.position.set(maxDim * 1.6, maxDim * 1.2, maxDim * 1.6);
-                    if (controls) {
-                        controls.target.set(0, size.y * 0.4, 0);
-                        controls.update();
-                    }
-                }
-            }
-
-            if (loaderEl) {
-                loaderEl.style.opacity = '0';
-                setTimeout(() => loaderEl.remove(), 300);
-            }
-        };
-
-        manager.onError = function(url) {
-            console.warn("LoadingManager error on:", url);
-        };
-
-        const urdfLoader = new URDFLoader(manager);
-        urdfLoader.loadMeshCb = function(path, m, defaultMat, done) {
-            const cb = typeof done === 'function' ? done : (typeof defaultMat === 'function' ? defaultMat : null);
-            const filename = path.split(/[\\/]/).pop();
-            const realPath = 'assets/model/' + filename;
-            const stlLoader = new THREE.STLLoader(m);
-            stlLoader.load(realPath, function(geom) {
-                geom.computeVertexNormals();
-
-                const lower = filename.toLowerCase();
-                let mat;
-                if (lower.includes('pervane')) {
-                    mat = matPropeller.clone();
-                } else if (lower.includes('teker') && !lower.includes('eksen')) {
-                    mat = matWheel.clone();
-                } else if (lower.includes('motor')) {
-                    mat = matMotor.clone();
-                } else if (lower.includes('camera')) {
-                    mat = matCamera.clone();
-                } else if (lower.includes('bacak') || lower.includes('ayak') || lower.includes('tutucu') || lower.includes('eksen')) {
-                    mat = matLeg.clone();
-                } else {
-                    mat = matChassis.clone();
-                }
-
-                const mesh = new THREE.Mesh(geom, mat);
-                if (cb) cb(mesh);
-            }, null, function(err) {
-                console.warn("STL Loader failed for:", realPath, err);
-                if (cb) cb(null, err);
-            });
-        };
-
-        urdfLoader.load('assets/model/eternalmorph.urdf', function(loadedRobot) {
-            robot = loadedRobot;
-
-            // In ROS coordinate system Z is UP, in Three.js Y is UP
-            robot.rotation.x = -Math.PI / 2;
-            modelGroup.add(robot);
-        }, null, function(err) {
-            console.error("URDF Loading Error:", err);
-            if (loaderText) {
-                loaderText.textContent = "Model yüklenemedi. URDF dosyası kontrol ediliyor.";
-            }
-        });
-    } else {
-        if (loaderText) {
-            loaderText.textContent = "Three.js URDF Loader kütüphanesi bulunamadı.";
-        }
-    }
-
-    // INTERSECTION OBSERVER: Pause 3D render loop when user scrolls away!
-    // This completely eliminates scroll lag and saves 100% GPU when not looking at 3D!
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                isVisibleOnScreen = entry.isIntersecting;
-            });
-        }, { rootMargin: "100px" });
-        observer.observe(container);
-    }
-
-    const btnSolid = document.getElementById("btn-3d-solid");
-    const btnWireframe = document.getElementById("btn-3d-wireframe");
-    const btnRotate = document.getElementById("btn-3d-rotate");
-    const btnModeDefault = document.getElementById("btn-mode-default");
-    const btnModeGround = document.getElementById("btn-mode-ground");
-    const btnModeAir = document.getElementById("btn-mode-air");
-
-    if (btnModeDefault) {
-        btnModeDefault.addEventListener("click", () => window.setRobotMorphMode("default_mode"));
-    }
-    if (btnModeGround) {
-        btnModeGround.addEventListener("click", () => window.setRobotMorphMode("ground_mode"));
-    }
-    if (btnModeAir) {
-        btnModeAir.addEventListener("click", () => window.setRobotMorphMode("air_mode"));
-    }
-
-    if (btnSolid && btnWireframe && btnRotate) {
-        btnSolid.addEventListener("click", () => {
-            isWireframe = false;
-            btnSolid.classList.add("active");
-            btnWireframe.classList.remove("active");
-            setWireframeMode(false);
-        });
-
-        btnWireframe.addEventListener("click", () => {
-            isWireframe = true;
-            btnWireframe.classList.add("active");
-            btnSolid.classList.remove("active");
-            setWireframeMode(true);
-        });
-
-        btnRotate.addEventListener("click", () => {
-            autoRotate = !autoRotate;
-            btnRotate.classList.toggle("active", autoRotate);
-        });
-    }
-
-    function setWireframeMode(wire) {
-        modelGroup.traverse(child => {
-            if (child.isMesh && child.material) {
-                child.material.wireframe = wire;
-            }
-        });
-    }
-
-    // Exact ROS/Python kinematic mode dictionary from user
-    const MODE_TARGETS = {
-        default_mode: {
-            sol_on_ground_mode: 0.0,
-            sol_on_air_mode: 0.0,
-            sag_on_ground_mode: 0.0,
-            sag_on_air_mode: 0.0,
-            sol_arka_ground_mode: 0.0,
-            sol_arka_air_mode: 0.0,
-            sag_arka_ground_mode: 0.0,
-            sag_arka_air_mode: 0.0
-        },
-        ground_mode: {
-            sol_on_ground_mode: 1.5708,
-            sol_on_air_mode: 0.0,
-            sag_on_ground_mode: -1.5708,
-            sag_on_air_mode: 0.0,
-            sol_arka_ground_mode: -1.5708,
-            sol_arka_air_mode: 0.0,
-            sag_arka_ground_mode: 1.5708,
-            sag_arka_air_mode: 0.0
-        },
-        air_mode: {
-            sol_on_ground_mode: 1.5708,
-            sol_on_air_mode: -1.5708,
-            sag_on_ground_mode: -1.5708,
-            sag_on_air_mode: 1.5708,
-            sol_arka_ground_mode: -1.5708,
-            sol_arka_air_mode: 1.5708,
-            sag_arka_ground_mode: 1.5708,
-            sag_arka_air_mode: -1.5708
-        }
+    const mat = (hex, metalness, roughness) => new THREE.MeshStandardMaterial({ color: lin(hex), metalness, roughness });
+    const M = {
+        chassis: mat(0x22344a, 0.45, 0.42),
+        motor: mat(0x141b24, 0.75, 0.28),
+        prop: mat(0x1688d4, 0.25, 0.4),
+        wheel: mat(0x16191d, 0.05, 0.85),
+        camera: mat(0x12a37e, 0.4, 0.3),
+        leg: mat(0x56677a, 0.7, 0.35)
+    };
+    const pickMat = name => {
+        const n = name.toLowerCase();
+        if (n.includes("pervane")) return M.prop;
+        if (n.includes("teker") && !n.includes("eksen")) return M.wheel;
+        if (n.includes("motor")) return M.motor;
+        if (n.includes("camera")) return M.camera;
+        if (n.includes("bacak") || n.includes("ayak") || n.includes("tutucu") || n.includes("eksen")) return M.leg;
+        return M.chassis;
     };
 
-    const currentJoints = {
-        sol_on_ground_mode: 0.0,
-        sol_on_air_mode: 0.0,
-        sag_on_ground_mode: 0.0,
-        sag_on_air_mode: 0.0,
-        sol_arka_ground_mode: 0.0,
-        sol_arka_air_mode: 0.0,
-        sag_arka_ground_mode: 0.0,
-        sag_arka_air_mode: 0.0
+    let robot = null, size = 0.5, baseY = 0, ready = false;
+    const manager = new THREE.LoadingManager();
+    manager.onProgress = (url, loaded, total) => {
+        const pct = Math.min(100, Math.round(loaded / Math.max(total, 26) * 100));
+        if (bar) bar.style.width = pct + "%";
+        if (loadText) loadText.textContent = t().loading(pct);
+    };
+    manager.onLoad = () => {
+        if (!robot) return;
+        robot.updateMatrixWorld(true);
+        const bbox = new THREE.Box3().setFromObject(robot);
+        if (!bbox.isEmpty()) {
+            const c = bbox.getCenter(new THREE.Vector3());
+            const s = bbox.getSize(new THREE.Vector3());
+            robot.position.x -= c.x;
+            robot.position.z -= c.z;
+            robot.position.y -= bbox.min.y;
+            baseY = robot.position.y;
+            size = Math.max(s.x, s.y, s.z, 0.3);
+            camera.position.set(size * 1.2, size * 0.7, size * 1.25);
+            controls.target.set(0, s.y * 0.5 + size * 0.06, 0);
+            grid.scale.setScalar(size * 4);
+            shadow.scale.set(size * 1.2, size * 1.2, 1);
+            scene.fog.near = size * 2.2;
+            scene.fog.far = size * 3.7;
+            controls.update();
+        }
+        if (loading) { loading.style.opacity = "0"; setTimeout(() => loading.remove(), 300); }
+        ready = true;
+        startDemo();
+    };
+    manager.onError = url => console.warn("Model asset failed:", url);
+
+    const loader = new URDFLoader(manager);
+    loader.loadMeshCb = (path, mgr, a, b) => {
+        // urdf-loader >= 0.12 passes (path, manager, material, done); older versions (path, manager, done)
+        const done = typeof b === "function" ? b : a;
+        const file = path.split(/[\\/]/).pop();
+        new THREE.STLLoader(mgr).load("/assets/model/" + file, geom => {
+            geom.computeVertexNormals();
+            done(new THREE.Mesh(geom, pickMat(file)));
+        }, undefined, err => done(null, err));
+    };
+    loader.load("/assets/model/eternalmorph.urdf", r => {
+        robot = r;
+        robot.rotation.x = -Math.PI / 2;
+        scene.add(robot);
+    }, undefined, err => { console.error("URDF load failed:", err); fallback(); });
+
+    // ----- Mode transitions (park <-> drive <-> fly, always through drive)
+    const joints = { ...MODE_TARGETS.default_mode };
+    let current = "default_mode", stepTarget = "default_mode", queue = [];
+    let from = { ...joints }, to = { ...joints }, t0 = 0, moving = false;
+    let prop = 0, propFrom = 0, propTo = 0, propAngle = 0;
+    let lift = 0, liftFrom = 0, liftTo = 0;
+    let wheel = 0, wheelFrom = 0, wheelTo = 0, wheelAngle = 0;
+    const STEP_MS = reduceMotion ? 1 : 1500;
+
+    const nextStep = () => {
+        if (!queue.length) { moving = false; return; }
+        stepTarget = queue.shift();
+        from = { ...joints };
+        to = { ...MODE_TARGETS[stepTarget] };
+        propFrom = prop; propTo = stepTarget === "air_mode" ? 0.4 : 0;
+        liftFrom = lift; liftTo = stepTarget === "air_mode" ? 1 : 0;
+        wheelFrom = wheel; wheelTo = stepTarget === "ground_mode" ? 0.05 : 0;
+        t0 = performance.now();
+        moving = true;
+        showMode(stepTarget);
     };
 
-    let currentMode = "default_mode";
-    let stepTargetMode = "default_mode";
-    let pendingSteps = [];
-    let currentPropSpeed = 0.0;
-    let targetPropSpeed = 0.0;
-    let startPropSpeed = 0.0;
-
-    // Transition timing (2.0 seconds per stage with smooth robotic cubic easing)
-    const STEP_DURATION = 2000; // 2.0 seconds per step
-    let transitionStartTime = 0;
-    let isTransitioning = false;
-    let startJoints = { ...currentJoints };
-    let targetJoints = { ...MODE_TARGETS.default_mode };
-
-    function startNextTransitionStep() {
-        if (pendingSteps.length === 0) {
-            isTransitioning = false;
-            return;
-        }
-
-        stepTargetMode = pendingSteps.shift();
-        transitionStartTime = performance.now();
-        isTransitioning = true;
-        startJoints = { ...currentJoints };
-        targetJoints = { ...MODE_TARGETS[stepTargetMode] };
-        startPropSpeed = currentPropSpeed;
-
-        if (stepTargetMode === "air_mode") {
-            targetPropSpeed = 0.35; // flight rpm
-        } else {
-            targetPropSpeed = 0.0;  // rotors off in ground/park mode
-        }
-
-        // Update mode description in simulator panel to show current active phase
-        updateModeStatusDisplay(stepTargetMode);
-    }
-
-    function updateModeStatusDisplay(mode) {
-        const modeTitle = document.getElementById("mode-title");
-        const modeDesc = document.getElementById("mode-desc");
-        if (!modeTitle || !modeDesc) return;
-        const lang = window.getEmLang ? window.getEmLang() : "en";
-        const labels = {
-            en: {
-                default_mode: {
-                    title: "DEFAULT / PARK MODE (SIM)",
-                    desc: "System in nominal standby state. All joint angles are locked at the 0.0 rad nominal reference position."
-                },
-                ground_mode: {
-                    title: "GROUND DRIVE DYNAMICS (SIM)",
-                    desc: "Wheel legs opened to 90° (±1.5708 rad) driving geometry. 4-wheel differential ground traction is being simulated."
-                },
-                air_mode: {
-                    title: "VTOL FLIGHT DYNAMICS (SIM)",
-                    desc: "Arms locked to aerodynamic VTOL flight angle (±1.5708 rad). All 4 rotors at full RPM for vertical thrust."
-                }
-            },
-            tr: {
-                default_mode: {
-                    title: "DEFAULT / PARK MODU (SIM)",
-                    desc: "Sistem nominal bekleme durumunda. Tüm eklem açıları 0.0 radyan nominal referans pozisyonunda kilitli."
-                },
-                ground_mode: {
-                    title: "KARA SÜRÜŞ DİNAMİĞİ (SIM)",
-                    desc: "Tekerlek bacakları 90° (±1.5708 rad) sürüş geometrisine açıldı. 4 tekerlek diferansiyel zemin çekişi simüle edilmektedir."
-                },
-                air_mode: {
-                    title: "VTOL UÇUŞ DİNAMİĞİ (SIM)",
-                    desc: "Kollar aerodinamik VTOL uçuş açısına (±1.5708 rad) kilitlendi. 4 rotor dikey itki üretmek üzere tam devirde."
-                }
-            }
-        };
-        const entry = (labels[lang] || labels.en)[mode];
-        if (entry) {
-            modeTitle.textContent = entry.title;
-            modeDesc.textContent = entry.desc;
-        }
-    }
-
-    if (window.onEmLangChange) {
-        window.onEmLangChange(() => {
-            updateModeStatusDisplay(isTransitioning ? stepTargetMode : currentMode);
-        });
-    }
-
-    window.setRobotMorphMode = function(mode) {
-        // Alias handling
-        if (mode === "land") mode = "ground_mode";
-        if (mode === "air") mode = "air_mode";
-        if (mode === "default") mode = "default_mode";
-
+    const pressButtons = mode => modeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    const setMode = mode => {
         if (!MODE_TARGETS[mode]) return;
-        const requestedMode = mode;
-
-        // Synchronize 3D viewer toggle buttons immediately to target requested mode
-        if (btnModeDefault) btnModeDefault.classList.toggle("active", requestedMode === "default_mode");
-        if (btnModeGround) btnModeGround.classList.toggle("active", requestedMode === "ground_mode");
-        if (btnModeAir) btnModeAir.classList.toggle("active", requestedMode === "air_mode");
-
-        // Synchronize simulator buttons below card if present
-        document.querySelectorAll(".em-sim-btn").forEach(btn => {
-            let bMode = btn.getAttribute("data-mode");
-            if (bMode === "land") bMode = "ground_mode";
-            if (bMode === "air") bMode = "air_mode";
-            btn.classList.toggle("active", bMode === requestedMode);
-        });
-
-        // Current base mode (where the robot is or where it was heading)
-        const fromMode = isTransitioning ? stepTargetMode : currentMode;
-        if (fromMode === requestedMode && !isTransitioning) return;
-
-        // Build sequential queue: Default <-> Ground <-> Air
-        let sequence = [];
-        if (fromMode === "default_mode" && requestedMode === "air_mode") {
-            // Must transition through ground_mode first!
-            sequence = ["ground_mode", "air_mode"];
-        } else if (fromMode === "air_mode" && requestedMode === "default_mode") {
-            // Must transition through ground_mode first!
-            sequence = ["ground_mode", "default_mode"];
-        } else {
-            // Direct 1-step transition (default <-> ground or ground <-> air)
-            sequence = [requestedMode];
-        }
-
-        pendingSteps = sequence;
-        startNextTransitionStep();
+        pressButtons(mode);
+        const start = moving ? stepTarget : current;
+        if (start === mode && !moving) return;
+        if (start === "default_mode" && mode === "air_mode") queue = ["ground_mode", "air_mode"];
+        else if (start === "air_mode" && mode === "default_mode") queue = ["ground_mode", "default_mode"];
+        else queue = [mode];
+        nextStep();
     };
 
-    // High performance render loop
-    function animate() {
-        requestAnimationFrame(animate);
-
-        // Only do work if visible on screen
-        if (!isVisibleOnScreen) return;
-
-        // Smoothly interpolate all 8 joints over 2 seconds per stage using cubic ease-in-out
-        if (isTransitioning) {
-            const elapsed = performance.now() - transitionStartTime;
-            const progress = Math.min(1.0, elapsed / STEP_DURATION);
-
-            // Smooth cubic ease-in-out curve
-            const ease = progress < 0.5
-                ? 4 * progress * progress * progress
-                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-            if (robot && robot.setJointValue) {
-                for (const jName in targetJoints) {
-                    const s = startJoints[jName] !== undefined ? startJoints[jName] : 0;
-                    const e = targetJoints[jName] !== undefined ? targetJoints[jName] : 0;
-                    currentJoints[jName] = s + (e - s) * ease;
-                    robot.setJointValue(jName, currentJoints[jName]);
-                }
-            }
-
-            // Smoothly ramp propeller speed
-            currentPropSpeed = startPropSpeed + (targetPropSpeed - startPropSpeed) * ease;
-
-            if (progress >= 1.0) {
-                // Settle exact target angles
-                for (const jName in targetJoints) {
-                    currentJoints[jName] = targetJoints[jName];
-                    if (robot && robot.setJointValue) {
-                        robot.setJointValue(jName, currentJoints[jName]);
-                    }
-                }
-                currentPropSpeed = targetPropSpeed;
-                currentMode = stepTargetMode;
-
-                // If another step is queued (e.g. Ground -> Air), execute it!
-                if (pendingSteps.length > 0) {
-                    startNextTransitionStep();
-                } else {
-                    isTransitioning = false;
-                }
-            }
-        }
-
-        // Spin URDF quadcopter propellers in opposite directions
-        if (robot && robot.setJointValue && currentPropSpeed > 0.0001) {
-            propAngle += currentPropSpeed;
-            robot.setJointValue('sol_on_pervane_joint', propAngle);
-            robot.setJointValue('sol_arka_pervane_joint', -propAngle);
-            robot.setJointValue('sag_on_pervane_joint', -propAngle);
-            robot.setJointValue('sag_arka_pervane_joint', propAngle);
-        }
-
-        if (autoRotate) {
-            modelGroup.rotation.y += 0.004;
-        }
-
-        if (controls) controls.update();
-        renderer.render(scene, camera);
+    // ----- Auto demo: cycles through the modes until the visitor takes over
+    let demoOn = false, demoIdx = 0, demoNext = 0;
+    const progBars = new Map([...modeBtns].map(b => [b.dataset.mode, b.querySelector(".prog")]));
+    const clearProg = () => progBars.forEach(p => { if (p) p.style.width = "0"; });
+    function startDemo() {
+        if (reduceMotion) return;
+        demoOn = true;
+        demoIdx = 0;
+        demoNext = performance.now() + 1400;
     }
-    animate();
+    function stopDemo() {
+        demoOn = false;
+        clearProg();
+        controls.autoRotate = false;
+    }
+    const userTookOver = () => {
+        if (hint) hint.classList.add("is-hidden");
+        if (demoOn) stopDemo();
+    };
+    controls.addEventListener("start", userTookOver);
 
-    let resizeTimer;
+    modeBtns.forEach(b => b.addEventListener("click", () => {
+        userTookOver();
+        setMode(b.dataset.mode);
+    }));
+
+    if (wireBtn) {
+        wireBtn.addEventListener("click", () => {
+            const on = wireBtn.getAttribute("aria-pressed") !== "true";
+            wireBtn.setAttribute("aria-pressed", String(on));
+            Object.values(M).forEach(m => { m.wireframe = on; });
+        });
+    }
+
+    let visible = true;
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "80px" }).observe(box);
+    }
+
+    // ----- Callouts follow their URDF link on screen
+    const tmp = new THREE.Vector3();
+    const placeCallouts = () => {
+        if (!robot || !robot.links) return;
+        const w = box.clientWidth, h = box.clientHeight;
+        callouts.forEach(c => {
+            const link = robot.links[c.dataset.link];
+            if (!link) return;
+            link.getWorldPosition(tmp);
+            tmp.project(camera);
+            const x = (tmp.x * 0.5 + 0.5) * w;
+            const y = (-tmp.y * 0.5 + 0.5) * h;
+            c.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        });
+    };
+
+    const deg = r => (Math.abs(r) * 180 / Math.PI).toFixed(1) + "°";
+    const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    let lastTel = 0;
+
+    (function frame(now) {
+        requestAnimationFrame(frame);
+        if (!visible || document.hidden || !ready) return;
+
+        if (demoOn) {
+            const mode = DEMO[demoIdx % DEMO.length];
+            const p = progBars.get(mode);
+            const remaining = demoNext - now;
+            if (remaining <= 0) {
+                setMode(mode);
+                demoIdx++;
+                demoNext = now + DEMO_HOLD;
+                clearProg();
+            } else {
+                const nextMode = DEMO[demoIdx % DEMO.length];
+                const np = progBars.get(nextMode);
+                if (np) np.style.width = (100 * (1 - remaining / DEMO_HOLD)).toFixed(1) + "%";
+            }
+        }
+
+        if (moving) {
+            const p = Math.min(1, (now - t0) / STEP_MS);
+            const k = ease(p);
+            for (const j in to) {
+                joints[j] = from[j] + (to[j] - from[j]) * k;
+                robot.setJointValue(j, joints[j]);
+            }
+            prop = propFrom + (propTo - propFrom) * k;
+            lift = liftFrom + (liftTo - liftFrom) * k;
+            wheel = wheelFrom + (wheelTo - wheelFrom) * k;
+            if (p >= 1) {
+                current = stepTarget;
+                if (queue.length) nextStep(); else moving = false;
+            }
+        }
+        if (prop > 0.0001) {
+            propAngle += prop;
+            robot.setJointValue("sol_on_pervane_joint", propAngle);
+            robot.setJointValue("sol_arka_pervane_joint", -propAngle);
+            robot.setJointValue("sag_on_pervane_joint", -propAngle);
+            robot.setJointValue("sag_arka_pervane_joint", propAngle);
+        }
+        if (wheel > 0.0001) {
+            wheelAngle += wheel;
+            ["sol_on_teker", "sol_arka_teker"].forEach(j => robot.setJointValue(j, wheelAngle));
+            ["sag_on_teker", "sag_arka_teker"].forEach(j => robot.setJointValue(j, -wheelAngle));
+        }
+        // hover: rise and bob gently in flight
+        const hover = lift * size * (0.16 + 0.012 * Math.sin(now / 420));
+        robot.position.y = baseY + hover;
+        shadow.material.opacity = 1 - lift * 0.45;
+        shadow.scale.setScalar(size * 1.2 * (1 + lift * 0.25));
+        shadow.scale.z = 1;
+
+        controls.update();
+        renderer.render(scene, camera);
+        placeCallouts();
+
+        if (now - lastTel > 90) {
+            lastTel = now;
+            if (telLeg) telLeg.textContent = deg(joints.sol_on_ground_mode);
+            if (telArm) telArm.textContent = deg(joints.sol_on_air_mode);
+            if (telRotor) telRotor.textContent = prop > 0.02 ? t().on : t().off;
+        }
+    })(performance.now());
+
+    let rt;
     window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            if (!container) return;
-            camera.aspect = container.clientWidth / container.clientHeight;
+        clearTimeout(rt);
+        rt = setTimeout(() => {
+            camera.aspect = box.clientWidth / box.clientHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setSize(box.clientWidth, box.clientHeight);
         }, 100);
     }, { passive: true });
 }
 
-/* 11. Realistic Engineering Modals & Contact Form */
-function initModals() {
-    const projectModal = document.getElementById("project-modal");
-    const modalBody = document.getElementById("modal-body");
-    const modalCloseBtn = document.getElementById("modal-close-btn");
+/* ---------- 4. Pipeline explorer ---------- */
 
-    if (modalCloseBtn && projectModal) {
-        modalCloseBtn.addEventListener("click", () => {
-            projectModal.classList.remove("open");
+function initPipeline() {
+    const tabs = [...document.querySelectorAll(".step-btn")];
+    if (!tabs.length) return;
+    const el = id => document.getElementById(id);
+    let sel = tabs.findIndex(b => b.getAttribute("aria-selected") === "true");
+    if (sel < 0) sel = 4;
+
+    const render = () => {
+        const [title, desc, tools, out, who] = t().steps[sel];
+        el("sp-title").textContent = title;
+        el("sp-desc").textContent = desc;
+        el("sp-tools").textContent = tools;
+        el("sp-out").textContent = out;
+        el("sp-who").textContent = who;
+        el("step-panel").setAttribute("aria-labelledby", "step-" + sel);
+        tabs.forEach((b, i) => {
+            b.setAttribute("aria-selected", String(i === sel));
+            b.tabIndex = i === sel ? 0 : -1;
         });
-
-        projectModal.addEventListener("click", (e) => {
-            if (e.target === projectModal) {
-                projectModal.classList.remove("open");
-            }
-        });
-    }
-
-    window.openProjectModal = function(projectId) {
-        if (!projectModal || !modalBody) return;
-        const isTr = (window.getEmLang ? window.getEmLang() : "en") === "tr";
-
-        if (projectId === "morphorobot") {
-            modalBody.innerHTML = isTr ? `
-                <div style="font-family: var(--em-font-body);">
-                    <div style="display:inline-flex; align-items:center; gap:8px; font-family:var(--em-font-mono); font-size:0.75rem; color:var(--em-accent); font-weight:700; background:var(--em-accent-subtle); border:1px solid var(--em-accent-border); padding:4px 10px; border-radius:9999px; margin-bottom:12px;">
-                        <i class="fa-solid fa-cube"></i> SİSTEM SİMÜLASYONU & AR-GE RAPORU
-                    </div>
-                    <h2 style="font-family:var(--em-font-display); font-size:1.625rem; color:var(--em-primary); font-weight:800; margin-bottom:14px; letter-spacing:-0.02em; line-height:1.25;">
-                        Morphorobot Hibrit İHA/İKA Sistem ve Simülasyon Raporu
-                    </h2>
-                    <p style="color:var(--em-text-secondary); margin-bottom:20px; font-size:0.9375rem; line-height:1.65;">
-                        Morphorobot; karada 4 tekerlekten bağımsız tahrikli diferansiyel sürüş sağlarken, aktüatör kontrollü kollarını konumlandırarak dikey kalkış (VTOL) ve uçuş dinamiğine geçiş yapabilen çok modlu hibrit bir robot platformudur.
-                    </p>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">CAD & FİZİKSEL MODELLEME</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">SolidWorks & Fusion 360 Parametrik URDF</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">SİMÜLASYON MOTORU</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">ROS 2 Humble + Gazebo (ODE / Bullet)</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">GÖMÜLÜ KONTROL ÜNİTESİ</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">STM32H7 Serisi ARM Cortex-M7 & CAN-Bus</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">KONTROL & STABİLİZASYON</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">Kaskad PID Açı / İtki & 6-DOF EKF Füzyon</div>
-                        </div>
-                    </div>
-
-                    <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border); margin-bottom:20px; font-size:0.8125rem; color:var(--em-text-secondary); line-height:1.6;">
-                        <strong style="color:var(--em-primary); display:block; margin-bottom:4px;"><i class="fa-solid fa-list-check"></i> Doğrulama Kapsamı:</strong>
-                        • Gazebo fizik motorunda zemin sürtünme katsayıları ve eğim tırmanma kararlılığı.<br>
-                        • ANSYS CFD akış analizlerinden elde edilen kaldırma/sürüklenme (L/D) polar katsayıları.<br>
-                        • VTOL modundan kara moduna geçişte kolların servo konum geri beslemeli eşzamanlı kilit mekanizması.
-                    </div>
-
-                    <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary em-btn-block">
-                        <i class="fa-brands fa-github"></i> Morphorobot GitHub Reposunu İncele
-                    </a>
-                </div>
-            ` : `
-                <div style="font-family: var(--em-font-body);">
-                    <div style="display:inline-flex; align-items:center; gap:8px; font-family:var(--em-font-mono); font-size:0.75rem; color:var(--em-accent); font-weight:700; background:var(--em-accent-subtle); border:1px solid var(--em-accent-border); padding:4px 10px; border-radius:9999px; margin-bottom:12px;">
-                        <i class="fa-solid fa-cube"></i> SYSTEM SIMULATION & R&D REPORT
-                    </div>
-                    <h2 style="font-family:var(--em-font-display); font-size:1.625rem; color:var(--em-primary); font-weight:800; margin-bottom:14px; letter-spacing:-0.02em; line-height:1.25;">
-                        Morphorobot Hybrid UAV/UGV System & Simulation Report
-                    </h2>
-                    <p style="color:var(--em-text-secondary); margin-bottom:20px; font-size:0.9375rem; line-height:1.65;">
-                        Morphorobot is a multi-modal hybrid robotic platform capable of 4-wheel independent differential ground driving while repositioning its actuator-controlled arms for vertical takeoff (VTOL) and flight dynamics.
-                    </p>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">CAD & PHYSICAL MODELING</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">SolidWorks & Fusion 360 Parametric URDF</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">SIMULATION ENGINE</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">ROS 2 Humble + Gazebo (ODE / Bullet)</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">EMBEDDED CONTROL UNIT</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">STM32H7 Series ARM Cortex-M7 & CAN-Bus</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">CONTROL & STABILIZATION</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">Cascaded PID Attitude/Thrust & 6-DOF EKF</div>
-                        </div>
-                    </div>
-
-                    <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border); margin-bottom:20px; font-size:0.8125rem; color:var(--em-text-secondary); line-height:1.6;">
-                        <strong style="color:var(--em-primary); display:block; margin-bottom:4px;"><i class="fa-solid fa-list-check"></i> Verification Scope:</strong>
-                        • Ground friction coefficients and slope climbing stability in Gazebo physics.<br>
-                        • Lift/drag (L/D) polar coefficients derived from ANSYS CFD flow analyses.<br>
-                        • Synchronized servo position-feedback locking mechanism during VTOL-to-ground transitions.
-                    </div>
-
-                    <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary em-btn-block">
-                        <i class="fa-brands fa-github"></i> Explore Morphorobot GitHub Repo
-                    </a>
-                </div>
-            `;
-        } else if (projectId === "robothand") {
-            modalBody.innerHTML = isTr ? `
-                <div style="font-family: var(--em-font-body);">
-                    <div style="display:inline-flex; align-items:center; gap:8px; font-family:var(--em-font-mono); font-size:0.75rem; color:var(--em-accent); font-weight:700; background:var(--em-accent-subtle); border:1px solid var(--em-accent-border); padding:4px 10px; border-radius:9999px; margin-bottom:12px;">
-                        <i class="fa-solid fa-hand"></i> KİNEMATİK DOĞRULAMA RAPORU
-                    </div>
-                    <h2 style="font-family:var(--em-font-display); font-size:1.625rem; color:var(--em-primary); font-weight:800; margin-bottom:14px; letter-spacing:-0.02em; line-height:1.25;">
-                        UR10 Entegre Biyonik Robot El Kinematik Raporu
-                    </h2>
-                    <p style="color:var(--em-text-secondary); margin-bottom:20px; font-size:0.9375rem; line-height:1.65;">
-                        Universal Robots UR10/UR10e endüstriyel kollarıyla tam uyumlu, insan eli anatomisine sadık 5 parmaklı biyonik robotik el; hassas nesne manipülasyonu ve tendon tahrikli eklem mekaniği için tasarlanmıştır.
-                    </p>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">MEKANİK ARAYÜZ</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">ISO 9409-1-50-4-M6 Standart Flanş</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">TERS KİNEMATİK (IK)</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">ROS 2 MoveIt 2 (KDL / IKFast)</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">TAHRİK MEKANİZMASI</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">Tendon Tahrikli (Tendon-Driven) Biyonik Mafsal</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">HABERLEŞME & KONTROL</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">RS-485 / CAN-Bus & URScript Entegrasyonu</div>
-                        </div>
-                    </div>
-
-                    <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border); margin-bottom:20px; font-size:0.8125rem; color:var(--em-text-secondary); line-height:1.6;">
-                        <strong style="color:var(--em-primary); display:block; margin-bottom:4px;"><i class="fa-solid fa-list-check"></i> Kinematik & Simülasyon Kapsamı:</strong>
-                        • MoveIt 2 ve RViz ortamında çarpışma kontrolü (Collision Matrix) ve manipülatör koordinasyonu.<br>
-                        • Hassas kavrama (Pinch Grasp) ve kaba güç kavraması (Power Grasp) eklem açı limit testleri.<br>
-                        • STM32 motor sürücüsü üzerinden tork/akım geri beslemeli sanal yük testleri.
-                    </div>
-
-                    <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary em-btn-block">
-                        <i class="fa-brands fa-github"></i> Robot El GitHub Reposunu İncele
-                    </a>
-                </div>
-            ` : `
-                <div style="font-family: var(--em-font-body);">
-                    <div style="display:inline-flex; align-items:center; gap:8px; font-family:var(--em-font-mono); font-size:0.75rem; color:var(--em-accent); font-weight:700; background:var(--em-accent-subtle); border:1px solid var(--em-accent-border); padding:4px 10px; border-radius:9999px; margin-bottom:12px;">
-                        <i class="fa-solid fa-hand"></i> KINEMATIC VERIFICATION REPORT
-                    </div>
-                    <h2 style="font-family:var(--em-font-display); font-size:1.625rem; color:var(--em-primary); font-weight:800; margin-bottom:14px; letter-spacing:-0.02em; line-height:1.25;">
-                        UR10 Integrated Bionic Robot Hand Kinematics Report
-                    </h2>
-                    <p style="color:var(--em-text-secondary); margin-bottom:20px; font-size:0.9375rem; line-height:1.65;">
-                        Fully compatible with Universal Robots UR10/UR10e industrial arms, this 5-fingered bionic robotic hand follows human anatomy and is engineered for precision object manipulation with tendon-driven joint mechanics.
-                    </p>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">MECHANICAL INTERFACE</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">ISO 9409-1-50-4-M6 Standard Flange</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">INVERSE KINEMATICS (IK)</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">ROS 2 MoveIt 2 (KDL / IKFast)</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">ACTUATION MECHANISM</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:var(--em-primary);">Tendon-Driven Bionic Joints</div>
-                        </div>
-                        <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border);">
-                            <div style="font-size:0.6875rem; color:var(--em-text-muted); font-family:var(--em-font-mono); font-weight:700; margin-bottom:4px;">COMM & CONTROL</div>
-                            <div style="font-size:0.875rem; font-weight:700; color:#059669;">RS-485 / CAN-Bus & URScript Integration</div>
-                        </div>
-                    </div>
-
-                    <div style="background:var(--em-bg-subtle); padding:14px; border-radius:8px; border:1px solid var(--em-border); margin-bottom:20px; font-size:0.8125rem; color:var(--em-text-secondary); line-height:1.6;">
-                        <strong style="color:var(--em-primary); display:block; margin-bottom:4px;"><i class="fa-solid fa-list-check"></i> Kinematic & Simulation Scope:</strong>
-                        • Collision matrix verification and manipulator coordination in MoveIt 2 & RViz.<br>
-                        • Joint angle limit tests for precision Pinch Grasp and Power Grasp maneuvers.<br>
-                        • Virtual load testing with torque/current feedback over the STM32 motor driver.
-                    </div>
-
-                    <a href="https://github.com/Eternal-Morph" target="_blank" rel="noopener" class="em-btn em-btn-primary em-btn-block">
-                        <i class="fa-brands fa-github"></i> Explore Robot Hand GitHub Repo
-                    </a>
-                </div>
-            `;
-        }
-
-        projectModal.classList.add("open");
     };
+    tabs.forEach((b, i) => {
+        b.addEventListener("click", () => { sel = i; render(); });
+        b.addEventListener("keydown", e => {
+            const k = e.key;
+            if (k !== "ArrowRight" && k !== "ArrowLeft") return;
+            e.preventDefault();
+            sel = (sel + (k === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            render();
+            tabs[sel].focus();
+        });
+    });
+    langListeners.push(render);
+    render();
 }
 
-window.handleContactSubmit = async function(e) {
-    e.preventDefault();
-    const form = e.target;
-    const submitBtn = document.getElementById("contact-submit-btn") || form.querySelector('button[type="submit"]');
-    const statusBox = document.getElementById("contact-form-status");
-    const isTr = (window.getEmLang ? window.getEmLang() : "en") === "tr";
+/* ---------- 5. Flagship gallery thumbs ---------- */
 
-    const name = form.querySelector('[name="name"]').value.trim();
-    const department = form.querySelector('[name="department"]').value.trim();
-    const email = form.querySelector('[name="email"]').value.trim();
-    const subject = form.querySelector('[name="subject"]').value.trim();
-    const message = form.querySelector('[name="message"]').value.trim();
-
-    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = isTr
-            ? '<i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...'
-            : '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-    }
-    if (statusBox) {
-        statusBox.style.display = "none";
-        statusBox.className = "em-form-status";
-    }
-
-    try {
-        const res = await fetch("https://formsubmit.co/ajax/eternalmorph26@gmail.com", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                name,
-                department,
-                email,
-                _replyto: email,
-                _subject: subject,
-                _template: "table",
-                message
-            })
-        });
-
-        const data = await res.json();
-        if (res.ok && (data.success === "true" || data.success === true)) {
-            if (statusBox) {
-                statusBox.className = "em-form-status success";
-                statusBox.innerHTML = isTr
-                    ? '<i class="fa-solid fa-circle-check"></i> Mesajınız başarıyla <strong>eternalmorph26@gmail.com</strong> adresine gönderildi!'
-                    : '<i class="fa-solid fa-circle-check"></i> Your message has been sent to <strong>eternalmorph26@gmail.com</strong>!';
-                statusBox.style.display = "block";
-            }
-            form.reset();
-        } else {
-            throw new Error(data.message || "Submission failed");
-        }
-    } catch (err) {
-        if (statusBox) {
-            statusBox.className = "em-form-status error";
-            statusBox.innerHTML = isTr
-                ? '<i class="fa-solid fa-triangle-exclamation"></i> Gönderim sırasında bir hata oluştu. Lütfen doğrudan <strong>eternalmorph26@gmail.com</strong> adresine yazın.'
-                : '<i class="fa-solid fa-triangle-exclamation"></i> Failed to send message. Please email <strong>eternalmorph26@gmail.com</strong> directly.';
-            statusBox.style.display = "block";
-        }
-    } finally {
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHtml;
-        }
-    }
+const ALT_EN = {
+    "img.morphoFly": "Morphorobot in flight mode, rendered from its URDF model",
+    "img.morphoPark": "Morphorobot in park mode",
+    "img.morphoDrive": "Morphorobot in drive mode"
 };
+
+function initThumbs() {
+    const main = document.querySelector(".flag-media .main-img img");
+    const thumbs = document.querySelectorAll(".thumb");
+    if (!main || !thumbs.length) return;
+    thumbs.forEach(th => th.addEventListener("click", () => {
+        thumbs.forEach(x => x.setAttribute("aria-pressed", String(x === th)));
+        main.style.opacity = "0";
+        setTimeout(() => {
+            const key = th.dataset.altKey;
+            main.onload = () => { main.style.opacity = "1"; };
+            main.src = th.dataset.src;
+            main.removeAttribute("data-i18n-alt");
+            main.alt = lang === "tr" ? TR[key] : ALT_EN[key];
+        }, 180);
+    }));
+}
+
+/* ---------- 6. GitHub ---------- */
+
+const LANG_COLORS = { "C++": "#f34b7d", C: "#8e9bab", Python: "#3572A5", CMake: "#DA3434", Shell: "#89e051", JavaScript: "#f1e05a",
+    TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", "Jupyter Notebook": "#DA5B0B", MATLAB: "#e16737", Dockerfile: "#384d54" };
+
+function initGitHub() {
+    const box = document.getElementById("repos");
+    const copyBtn = document.getElementById("copy-clone");
+    const cloneLine = document.getElementById("clone-line");
+
+    if (copyBtn && cloneLine) {
+        copyBtn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(cloneLine.textContent);
+                copyBtn.textContent = t().copied;
+                setTimeout(() => { copyBtn.textContent = lang === "tr" ? TR["oss.copy"] : "Copy"; }, 1600);
+            } catch (e) {}
+        });
+    }
+    if (!box) return;
+
+    const orgMeta = document.getElementById("org-meta");
+    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ago = iso => {
+        const diff = (new Date(iso) - Date.now()) / 1000;
+        const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+        const steps = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+        for (const [unit, s] of steps) if (Math.abs(diff) >= s) return rtf.format(Math.round(diff / s), unit);
+        return rtf.format(0, "minute");
+    };
+
+    let data = null;
+    const render = () => {
+        box.querySelectorAll(".repo, .oss-note").forEach(n => n.remove());
+        if (!data) {
+            const p = document.createElement("p");
+            p.className = "oss-note";
+            p.innerHTML = `${esc(t().ghFail)} <a class="text-link" href="https://github.com/${GH_ORG}" target="_blank" rel="noopener">github.com/${GH_ORG}</a>`;
+            box.appendChild(p);
+            return;
+        }
+        const count = data.repos.length;
+        if (orgMeta) orgMeta.textContent = t().repos(count);
+        const fact = document.getElementById("fact-repos");
+        if (fact) fact.textContent = count;
+        data.repos.forEach(r => {
+            const a = document.createElement("a");
+            a.className = "repo";
+            a.href = r.html_url;
+            a.target = "_blank";
+            a.rel = "noopener";
+            const color = LANG_COLORS[r.language] || "#7f93a8";
+            a.innerHTML = `
+                <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.71 1.71.75.75 0 01-1.06 1.06A2.49 2.49 0 012 11.5zm10.5-1h-8a1 1 0 00-1 1v6.71A2.5 2.5 0 014.5 9h8z"/></svg>${esc(r.name)}</span>
+                <span class="repo-arrow">${esc(t().ghOpen)} ↗</span>
+                <span class="repo-desc">${esc(r.description || t().noDesc)}</span>
+                <span class="repo-meta">
+                    ${r.language ? `<span><i style="background:${color}"></i>${esc(r.language)}</span>` : ""}
+                    <span>★ ${r.stargazers_count}</span>
+                    ${r.forks_count ? `<span>⑂ ${r.forks_count}</span>` : ""}
+                    <span>${esc(t().updated)} ${esc(ago(r.pushed_at || r.updated_at))}</span>
+                </span>`;
+            box.appendChild(a);
+        });
+    };
+
+    const CACHE_KEY = "em_gh_v2";
+    const fromCache = () => {
+        try {
+            const c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+            if (c && Date.now() - c.at < 30 * 60 * 1000) return c.data;
+        } catch (e) {}
+        return null;
+    };
+
+    const finish = d => {
+        data = d;
+        box.querySelectorAll(".skeleton").forEach(n => n.remove());
+        if (d && d.repos.length && cloneLine) {
+            const own = d.repos.find(r => (r.html_url || "").includes(`/${GH_ORG}/`)) || d.repos[0];
+            cloneLine.textContent = `git clone ${own.clone_url}`;
+        }
+        render();
+    };
+
+    const cached = fromCache();
+    if (cached) { finish(cached); }
+    else {
+        const ctrl = "AbortController" in window ? new AbortController() : null;
+        const timer = setTimeout(() => ctrl && ctrl.abort(), 7000);
+        const opts = ctrl ? { signal: ctrl.signal } : {};
+        Promise.all([
+            fetch(`https://api.github.com/orgs/${GH_ORG}`, opts).then(r => r.ok ? r.json() : null).catch(() => null),
+            fetch(`https://api.github.com/orgs/${GH_ORG}/repos?sort=pushed&per_page=6`, opts).then(r => r.ok ? r.json() : []).catch(() => []),
+            // team members' project repositories, shown alongside the organisation's
+            Promise.all(EXTRA_REPOS.map(full => fetch(`https://api.github.com/repos/${full}`, opts).then(r => r.ok ? r.json() : null).catch(() => null)))
+        ]).finally(() => clearTimeout(timer)).then(([org, repos, extra]) => {
+            const all = [...(Array.isArray(repos) ? repos : []), ...extra.filter(Boolean)]
+                .filter(r => !r.fork && r.name !== ".github")
+                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+            const d = { org, repos: all.slice(0, 6) };
+            if (!d.repos.length) throw new Error("empty");
+            try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: d })); } catch (e) {}
+            finish(d);
+        }).catch(() => finish(null));
+    }
+    langListeners.push(() => { if (box.querySelector(".skeleton")) return; render(); });
+}
+
+/* ---------- 7. Contact form ---------- */
+
+function initForm() {
+    const form = document.getElementById("contact-form");
+    if (!form) return;
+    const btn = document.getElementById("contact-submit");
+    const status = document.getElementById("form-status");
+    const subject = document.getElementById("c-subject");
+
+    const AREA = { mech: "Mechanical", elec: "Electronics", soft: "Software", idea: "Project idea", collab: "Collaboration" };
+    const setSubjectFor = value => {
+        if (!subject || subject.dataset.touched) return;
+        const s = t().subjects[value];
+        if (s) { subject.removeAttribute("data-i18n-value"); subject.value = s; }
+    };
+    form.querySelectorAll('input[name="area"]').forEach(r => r.addEventListener("change", () => setSubjectFor(r.value)));
+    langListeners.push(() => {
+        const checked = form.querySelector('input[name="area"]:checked');
+        if (checked) setSubjectFor(checked.value);
+    });
+    const pre = AREA[new URLSearchParams(location.search).get("area")];
+    if (pre) {
+        const r = form.querySelector(`input[name="area"][value="${pre}"]`);
+        if (r) { r.checked = true; setSubjectFor(pre); }
+    }
+
+    const show = (kind, text) => { status.className = "form-status " + kind; status.textContent = text; };
+
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+            show("error", t().invalid);
+            const bad = form.querySelector(":invalid");
+            if (bad) bad.focus();
+            return;
+        }
+        const data = Object.fromEntries(new FormData(form));
+        const label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = t().sending;
+        status.className = "form-status";
+        try {
+            const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                    name: data.name.trim(),
+                    area: data.area || "-",
+                    department: data.department.trim(),
+                    email: data.email.trim(),
+                    _replyto: data.email.trim(),
+                    _subject: data.subject.trim(),
+                    _template: "table",
+                    message: data.message.trim()
+                })
+            });
+            const json = await res.json();
+            if (!res.ok || !(json.success === true || json.success === "true")) throw new Error(json.message);
+            show("success", t().sent);
+            form.reset();
+        } catch (err) {
+            show("error", t().failed);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = label;
+        }
+    });
+}
+
+/* ---------- Boot ---------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+    initLang();
+    initHeader();
+    initReveal();
+    initScrollSpy();
+    initCountUp();
+    initRotator();
+    initPipeline();
+    initThumbs();
+    initGitHub();
+    initForm();
+});
+// The 3D libraries load with `defer`; build the scene once they are in.
+window.addEventListener("load", initModel);
